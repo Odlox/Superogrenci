@@ -945,9 +945,6 @@
         .dr-item { font-size: 12.5px; padding: 4px 0; border-top: 1px dashed var(--border-color); overflow-wrap: anywhere; }
         .dr-item:first-of-type { border-top: none; }
         .dr-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-        .ambient-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; margin: 4px 0; }
-        .ambient-row select { flex: 1 1 100%; min-width: 0; padding: 4px 6px; font-size: 12px; }
-        .ambient-row input[type=range] { flex: 1 1 100%; width: 100%; padding: 0; }
         .desk-share { font-size: 11px; color: var(--text-muted); display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
         .desk-empty { font-size: 11px; color: var(--text-muted); }
         .desk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--text-muted); }
@@ -1060,6 +1057,33 @@
         .cmdk-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border-color); padding: 8px 14px; font-size: 11.5px; color: var(--text-muted); }
         .cmdk-foot button { padding: 3px 12px !important; min-height: 0 !important; font-size: 12px; }
         @media (max-width: 700px) { .cmdk-overlay { padding-top: 6vh; } .cmdk-foot span:first-child { display: none; } }
+
+        /* ===== Ana Sayfa + AI asistanı ===== */
+        .home-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+        .home-tile { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-weight: 700; font-size: 14px; cursor: pointer; text-align: left; }
+        .home-tile span { font-size: 22px; }
+        .home-tile:hover { border-color: var(--accent); }
+        .home-ai-p { margin: 0 0 8px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+        .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .ai-chip { border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-main); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
+        .ai-chip:hover { border-color: var(--accent); }
+        #aiFab { position: fixed; right: 18px; bottom: 22px; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 26px; cursor: pointer; z-index: 1800; box-shadow: 0 8px 24px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+        #aiFab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        #aiPanel { position: fixed; right: 18px; bottom: 90px; width: min(400px, calc(100vw - 24px)); height: min(560px, calc(100vh - 120px)); z-index: 1850; display: none; flex-direction: column; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 18px; box-shadow: 0 16px 48px rgba(0,0,0,.45); overflow: hidden; }
+        #aiPanel.open { display: flex; }
+        .ai-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border-color); font-weight: 800; }
+        .ai-head b { flex: 1; }
+        .ai-head button { background: transparent; border: 0; color: var(--text-muted); font-size: 16px; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+        .ai-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .ai-msg { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .ai-msg.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+        .ai-msg.ai { align-self: flex-start; background: var(--bg-main); border: 1px solid var(--border-color); border-bottom-left-radius: 4px; }
+        .ai-foot { border-top: 1px solid var(--border-color); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+        .ai-foot .ai-chips { margin: 0; flex-wrap: nowrap; overflow-x: auto; }
+        .ai-foot .ai-chip { white-space: nowrap; }
+        .ai-row { display: flex; gap: 6px; }
+        .ai-row input { flex: 1; min-width: 0; }
+        @media (max-width: 768px) { #aiFab { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); right: 12px; width: 50px; height: 50px; font-size: 23px; } #aiPanel { right: 8px; left: 8px; width: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); height: min(60vh, 520px); } .mobile-nav-item .nav-icon { width: 40px !important; } .mobile-nav-item { min-width: 0; font-size: 10.5px !important; } }
     </style>
 </head>
 <body>
@@ -1131,7 +1155,8 @@
 
     <!-- MASAÜSTÜ ÜST SEKMELERİ -->
     <div class="nav-tabs" id="desktopNavTabs">
-        <div class="nav-tab-btn active" id="tabBtnNotes" tabindex="0" role="button" title="Notlar &amp; Pomodoro" data-view="notesView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span class="nav-lbl">Notlar &amp; Pomodoro</span></div>
+        <div class="nav-tab-btn active" id="tabBtnHome" tabindex="0" role="button" title="Ana Sayfa" data-view="homeView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span class="nav-lbl">Ana Sayfa</span></div>
+        <div class="nav-tab-btn" id="tabBtnNotes" tabindex="0" role="button" title="Notlar &amp; Pomodoro" data-view="notesView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span class="nav-lbl">Notlar &amp; Pomodoro</span></div>
         <div class="nav-tab-btn" id="tabBtnStudio" tabindex="0" role="button" title="Soru &amp; Test" data-view="quizStudioView"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17.5v.01"/></svg><span class="nav-lbl">Soru &amp; Test</span></div>
         <div class="nav-tab-btn" id="tabBtnSchedule" tabindex="0" role="button" title="Ders Programı" data-view="scheduleView"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="nav-lbl">Ders Programı</span></div>
         <div class="nav-tab-btn" id="tabBtnProgress" tabindex="0" role="button" title="Gelişim" data-view="progressView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="nav-lbl">Gelişim</span></div>
@@ -1142,9 +1167,20 @@
         <div class="nav-tab-btn rail-act" id="railGoals" tabindex="0" role="button" title="Hedeflerim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span class="nav-lbl">Hedeflerim</span></div>
     </div>
 
+    <button type="button" id="aiFab" aria-label="Yapay zeka asistanını aç" aria-haspopup="dialog" aria-expanded="false" title="Yapay Zeka Asistanı">🤖</button>
+    <div id="aiPanel" role="dialog" aria-label="Yapay Zeka Asistanı" aria-modal="false">
+        <div class="ai-head"><b>🤖 Yapay Zeka Asistanı</b><button type="button" id="aiClear" title="Sohbeti temizle" aria-label="Sohbeti temizle">🗑️</button><button type="button" id="aiClose" aria-label="Kapat">✕</button></div>
+        <div class="ai-log" id="aiLog" aria-live="polite"></div>
+        <div class="ai-foot"><div class="ai-chips" id="aiChips"></div><div class="ai-row"><input type="text" id="aiInput" placeholder="Bir şey sor…" autocomplete="off" aria-label="Mesaj"><button type="button" class="secondary-btn" id="aiSend">Gönder</button></div></div>
+    </div>
+
     <!-- SADECE TELEFONLAR İÇİN ALT NAVİGASYON BARI -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav">
-        <button class="mobile-nav-item active" id="mTabBtnNotes" data-view="notesView">
+        <button class="mobile-nav-item active" id="mTabBtnHome" data-view="homeView">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
+            <span>Ana</span>
+        </button>
+        <button class="mobile-nav-item" id="mTabBtnNotes" data-view="notesView">
             <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></span>
             <span>Notlar</span>
         </button>
@@ -1167,7 +1203,7 @@
     </nav>
 
     <!-- SEKME 1: Notlar ve Çalışma Paneli -->
-    <div id="notesView" class="view-container active">
+    <div id="homeView" class="view-container active">
         <div class="main-wrapper">
             <div class="left-column">
                 <div class="hello-row" id="helloRow"><h2>Merhaba, <span id="helloName">öğrenci</span> 👋</h2><small id="helloDate"></small></div>
@@ -1177,6 +1213,26 @@
                     <section class="v12-card" id="countdownCard" aria-label="Sınav geri sayımı"><h3>⏳ Sınav Geri Sayımı</h3><div id="countdownList"></div></section>
                     <section class="v12-card" id="dailyReviewCard" aria-label="Günün tekrarı"><h3>🔁 Günün Tekrarı</h3><div id="dailyReviewBody" class="math-scope"></div></section>
                 </div>
+                <section class="v12-card home-ai" aria-label="Yapay zeka asistanı">
+                    <h3>🤖 Yapay Zeka Asistanı</h3>
+                    <p class="home-ai-p">Notların, yanlışların ve sınavların hakkında soru sor; çalışma planı, özet ve test iste.</p>
+                    <div class="ai-chips" id="homeAiChips"></div>
+                    <button type="button" class="secondary-btn" id="homeAiOpen">💬 Asistanı aç</button>
+                </section>
+                <div class="home-tiles" id="homeTiles">
+                    <button type="button" class="home-tile" data-view="notesView"><span>📝</span>Notlar &amp; Pomodoro</button>
+                    <button type="button" class="home-tile" data-view="quizStudioView"><span>❓</span>Soru &amp; Test</button>
+                    <button type="button" class="home-tile" data-view="scheduleView"><span>📅</span>Ders Programı</button>
+                    <button type="button" class="home-tile" data-view="progressView"><span>📊</span>Gelişim</button>
+                    <button type="button" class="home-tile" data-view="curriculumView"><span>🗺️</span>Müfredat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notesView" class="view-container">
+        <div class="main-wrapper">
+            <div class="left-column">
             <div class="top-dashboard">
                     <div class="dashboard-card">
                         <span style="font-size: 12px; color: var(--text-muted);">🍅 Pomodoro Sayacı</span>
@@ -1189,11 +1245,6 @@
                             <datalist id="pomoSubjectList"></datalist>
                         </div>
                         <div class="pomodoro-timer" id="pomodoroTimer">25:00</div>
-                        <div class="ambient-row">
-                            <label for="ambientSel" class="sr-only">Arka plan sesi</label>
-                            <select id="ambientSel" aria-label="Arka plan sesi"><option value="off">🎧 Ses kapalı</option><option value="rain">🌧️ Yağmur</option><option value="library">📚 Kütüphane</option><option value="lofi">🎹 Lo-Fi</option></select>
-                            <input type="range" id="ambientVol" min="0" max="100" value="40" aria-label="Ses düzeyi">
-                        </div>
                         <div class="pomodoro-btns">
                             <button id="pomoStart" style="padding: 4px 8px; font-size: 11px;">Başlat</button>
                             <button id="pomoReset" style="padding: 4px 8px; font-size: 11px; background-color: var(--border-color); color: var(--text-main);">Sıfırla</button>
@@ -1742,6 +1793,26 @@
                 </div>
             </div>
 
+            <div class="modal-field" style="position:relative;">
+                <label>Dil</label>
+                <button type="button" id="langBtn" class="secondary-btn" aria-haspopup="menu" aria-expanded="false" style="padding:6px 12px; font-size:13px; width:auto;">🌐 Türkçe ▾</button>
+                <div id="langMenu" role="menu" style="display:none; flex-direction:column; gap:2px; position:absolute; z-index:5; margin-top:4px; background:var(--bg-card,var(--bg-main)); border:1px solid var(--border-color); border-radius:10px; padding:4px; box-shadow:0 8px 24px rgba(0,0,0,.3);">
+                    <button type="button" role="menuitemradio" data-lang="tr" aria-checked="true" class="secondary-btn" data-notrans style="text-align:left; border:0; padding:8px 14px;">Türkçe</button>
+                    <button type="button" role="menuitemradio" data-lang="en" aria-checked="false" class="secondary-btn" data-notrans style="text-align:left; border:0; padding:8px 14px;">English</button>
+                </div>
+            </div>
+
+            <div class="modal-field">
+                <label>Sesli dinleme</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="ttsVoiceSel" aria-label="Konuşma sesi" style="flex:1; min-width:160px;"></select>
+                    <select id="ttsRateSel" aria-label="Konuşma hızı" style="width:auto;">
+                        <option value="0.85">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option>
+                    </select>
+                </div>
+                <span id="ttsVoiceNote" style="font-size:11px;"></span>
+            </div>
+
             <div class="modal-field">
                 <label>Vurgu rengi</label>
                 <div class="color-presets-grid" id="colorPresets">
@@ -1890,6 +1961,109 @@
     <div class="toast-pill" id="toastPill"></div>
 
     <script>
+    /* ===== i18n (Türkçe ↔ English) ===== */
+    (function(){
+        var EN = {"ÇALIŞ · ÖĞREN · BAŞAR": "STUDY · LEARN · SUCCEED", "🚀 Uygulamanın yeni bir sürümü (": "🚀 A new version of the app (", ") yayınlandı!": ") has been released!", "Şimdi Güncelle": "Update Now", "📲 Yükle": "📲 Install", "Arkadaşlar": "Friends", "Komut paleti": "Command palette", "Notlar & Pomodoro": "Notes & Pomodoro", "Soru & Test": "Questions & Tests", "Ders Programı": "Class Schedule", "Gelişim": "Progress", "Müfredat": "Curriculum", "Davet & Arkadaşlar": "Invite & Friends", "Ara · Ctrl K": "Search · Ctrl K", "Hedeflerim": "My Goals", "Notlar": "Notes", "Program": "Schedule", "Merhaba,": "Hello,", "öğrenci": "student", "⏳ Sınav Geri Sayımı": "⏳ Exam Countdown", "🔁 Günün Tekrarı": "🔁 Today's Review", "🍅 Pomodoro Sayacı": "🍅 Pomodoro Timer", "Süre:": "Duration:", "dk": "min", "Başlat": "Start", "Sıfırla": "Reset", "💾 Bulut & Veri": "💾 Cloud & Data", "☁️ Çevrimdışı Hazır": "☁️ Offline Ready", "Notları İndir (TXT)": "Download Notes (TXT)", "📚 Ders Notu": "📚 Class Note", "📝 Ödev": "📝 Homework", "🎯 Sınav": "🎯 Exam", "💡 Kişisel": "💡 Personal", "🟡 Orta": "🟡 Medium", "🔴 Yüksek": "🔴 High", "🟢 Düşük": "🟢 Low", "Notu & Dosyayı Kaydet": "Save Note & File", "🎙️ Sesle Yaz": "🎙️ Dictate", "✕ Vazgeç": "✕ Cancel", "Tümü": "All", "📚 Ders": "📚 Class", "💬 Notlarla Sohbet & Akıllı Arama": "💬 Chat with Notes & Smart Search", "🔊 Notları Dinle": "🔊 Listen to Notes", "🏆 Çalışma Süreleri (Liderlik)": "🏆 Study Times (Leaderboard)", "🏫 Çalışma Grupları": "🏫 Study Groups", "Grup Kur": "Create Group", "Katıl": "Join", "🪑 Odaklanma Masası": "🪑 Focus Desk", "Odaklanma durumumu grupla paylaş": "Share my focus status with the group", "Aktif odadaki arkadaşların Pomodoro durumu burada canlı görünür.": "The Pomodoro status of friends in the active room appears here live.", "💬 Canlı Sohbet": "💬 Live Chat", "Henüz bir odan yok: grup kur veya kodla katıl": "You don't have a room yet: create a group or join with a code", "Gönder": "Send", "Soru & Test Stüdyosu": "Question & Test Studio", "PDF, Fotoğraf ve Notlar Üzerinden Özel Soru / Test Sayfası Üretici": "Custom Question / Test Sheet Generator from PDFs, Photos and Notes", "1. Kaynak Seçin (Not Havuzundan):": "1. Choose Source (from Note Pool):", "-- Tüm Notlar / Havuz (Genel) --": "-- All Notes / Pool (General) --", "Veya Doğrudan Dosya / PDF / Fotoğraf Yükle:": "Or Upload a File / PDF / Photo Directly:", "2. Eğitim Kademesi:": "2. Education Level:", "İlkokul / Ortaokul": "Primary / Middle School", "Lise / YKS (TYT-AYT)": "High School / YKS (TYT-AYT)", "Üniversite / Ön Lisans": "University / Associate Degree", "Genel / Diğer": "General / Other", "3. İçerik / Soru Türü:": "3. Content / Question Type:", "Çoktan Seçmeli Test": "Multiple Choice Test", "Bilgi / Klasik Sorular": "Knowledge / Classic Questions", "🗂️ Flash Kart (tekrar defterine ekle)": "🗂️ Flashcard (add to review notebook)", "⏱️ Deneme sınavı modu": "⏱️ Mock exam mode", "Cevaplar ve açıklamalar sınav bitince gösterilir; süre dolunca test otomatik biter.": "Answers and explanations are shown when the exam ends; the test ends automatically when time runs out.", "4. Soru Adedi:": "4. Number of Questions:", "5. Zorluk Seviyesi:": "5. Difficulty Level:", "🟢 Kolay": "🟢 Easy", "🔴 Zor": "🔴 Hard", "6. Ders (isteğe bağlı):": "6. Subject (optional):", "Yanlış yaptığın sorular Yanlış Defteri'nde bu derse göre gruplanır.": "Questions you get wrong are grouped by this subject in the Wrong Answers Notebook.", "🚀 Test / Soru Sayfası Oluştur": "🚀 Create Test / Question Sheet", "Hoş Geldiniz! 🎯": "Welcome! 🎯", "Sol taraftaki panelden doğrudan dosya (PDF/fotoğraf) yükleyebilir veya not havuzunuzu seçerek kademe ve zorluğa uygun anında özel bir test veya soru sayfası oluşturabilirsiniz.": "From the left panel you can upload a file (PDF/photo) directly or select your note pool to instantly generate a custom test or question sheet suited to your level and difficulty.", "Ders Programı & Akıllı Bildirimler": "Class Schedule & Smart Notifications", "Derslerini ekle, belirlediğin süre yaklaşınca telefon bildirim sesiyle haberdar ol!": "Add your classes and get alerted with a phone notification sound when the set time approaches!", "🔔 Bildirim Durumu": "🔔 Notification Status", "Bildirimleri Aç": "Enable Notifications", "🔔 Test Et": "🔔 Test", "📡 Arka Plan Bildirimini Yeniden Kur (normalde otomatik)": "📡 Re-set Background Notification (normally automatic)", "📱 Ekranı açık tut (telefon uyurken uyarı gelmez)": "📱 Keep screen on (no alerts while the phone sleeps)", "Not: Uyarılar uygulama/sayfa açıkken çalışır. Tarayıcı tamamen kapalıyken web sayfası uyarı veremez.": "Note: Alerts work while the app/page is open. A web page cannot alert you when the browser is fully closed.", "Ders Adı:": "Class Name:", "Hangi Gün?:": "Which Day?:", "Pazartesi": "Monday", "Salı": "Tuesday", "Çarşamba": "Wednesday", "Perşembe": "Thursday", "Cuma": "Friday", "Cumartesi": "Saturday", "Pazar": "Sunday", "Ders Başlangıç Saati:": "Class Start Time:", "Bildirim Zamanı (Kaç dk önce?):": "Notification Time (How many min before?):", "Dersten 5 dakika önce": "5 minutes before class", "Dersten 10 dakika önce": "10 minutes before class", "Dersten 15 dakika önce": "15 minutes before class", "Dersten 30 dakika önce": "30 minutes before class", "Dersten 1 saat önce": "1 hour before class", "➕ Dersi Programa Ekle": "➕ Add Class to Schedule", "🖼️ Fotoğraftan Otomatik Ders Programı Yükle:": "🖼️ Auto-Upload Class Schedule from Photo:", "🤖 Fotoğrafı Yapay Zeka ile Tara & Ekle": "🤖 Scan Photo with AI & Add", "Haftalık Ders Programınız 📋": "Your Weekly Class Schedule 📋", "Eklediğiniz tüm dersler aşağıda listelenir. Vakti geldiğinde telefon bildirim zil sesiyle uyarılacaksınız.": "All the classes you add are listed below. When it's time, you'll be alerted with a phone notification sound.", "📅 Takvime aktar (.ics)": "📅 Export to calendar (.ics)", "Haftalık dersler tekrar eden etkinlik olarak, hatırlatma süresiyle birlikte; sınav tarihin de (Hedeflerim'de girdiysen) eklenir. Google Takvim, Apple Takvim ve Outlook açabilir.": "Weekly classes are added as recurring events with their reminder time; your exam date is also added (if you entered it in My Goals). Google Calendar, Apple Calendar and Outlook can open it.", "🗺️ Müfredat & Sınav": "🗺️ Curriculum & Exams", "Konu Takip": "Topic Tracker", "Geri Sayım": "Countdown", "Denemeler": "Mock Exams", "📘 Genel / Okul": "📘 General / School", "Ekle": "Add", "Ders Ekle": "Add Class", "Sınavı Ekle": "Add Exam", "4 yanlış 1 doğruyu götürür (YKS/KPSS)": "4 wrong answers cancel 1 correct (YKS/KPSS)", "3 yanlış 1 doğruyu götürür (LGS)": "3 wrong answers cancel 1 correct (LGS)", "Yanlış doğruyu götürmez": "Wrong answers don't cancel correct ones", "+ Ders Satırı": "+ Class Row", "Denemeyi Kaydet": "Save Mock Exam", "Grafik dersi": "Chart subject", "📅 Bu Hafta": "📅 This Week", "Hafta": "Week", "Ay": "Month", "📚 Derse Göre": "📚 By Subject", "🧠 Hata Nedenleri": "🧠 Mistake Causes", "🤖 Haftalık Ders Koçu": "🤖 Weekly Study Coach", "📰 Haftalık Özet": "📰 Weekly Summary", "✅ Test Geçmişi": "✅ Test History", "📕 Yanlış Defteri": "📕 Wrong Answers Notebook", "🏅 Rozetler": "🏅 Badges", "Senin ID'n": "Your ID", "Kopyala": "Copy", "Paylaş": "Share", "Grup daveti": "Group invite", "Grup koduyla katıl:": "Join with group code:", "Arkadaş ID ile istek gönder:": "Send request with friend ID:", "İstek At": "Send Request", "Gelen arkadaşlık istekleri:": "Incoming friend requests:", "Arkadaşlarım:": "My friends:", "Kapat": "Close", "Çalış · Öğren · Başar": "Study · Learn · Succeed", "ile dağın zirvesine tırman": "to climb to the mountain summit", "Yapay zekâ": "AI", "ile notlarından test üret": "to generate tests from your notes", "Gelişimini": "Track your progress", "ve yanlışlarını takip et": "and your mistakes", "👥 Arkadaşlarınla birlikte çalış": "👥 Study together with your friends", "Hoş Geldiniz 👋": "Welcome 👋", "Tüm cihazlarınızda aynı profille çalışmak ve verilerinizi bulutta eşitlemek için giriş yapın.": "Sign in to work with the same profile on all your devices and sync your data to the cloud.", "Google ile Devam Et": "Continue with Google", "Veya E-posta ile": "Or with Email", "E-posta Adresi:": "Email Address:", "Şifre:": "Password:", "Şifremi unuttum": "Forgot my password", "Giriş Yap": "Sign In", "Kayıt Ol": "Sign Up", "Çevrimdışı (Misafir) Devam Et": "Continue Offline (Guest)", "🎯 Hazırlık için son bir adım": "🎯 One last step to get ready", "Hedef bir sınavın var mı? (isteğe bağlı, boş bırakılabilir)": "Do you have a target exam? (optional, can be left blank)", "Günlük çalışma hedefin (dakika):": "Your daily study goal (minutes):", "Başla 🚀": "Start 🚀", "Geri": "Back", "Sınav adı": "Exam name", "Sınav tarihi": "Exam date", "Günlük hedef (dk)": "Daily goal (min)", "Haftalık hedef (dk)": "Weekly goal (min)", "Kaydet": "Save", "gez ·": "navigate ·", "seç ·": "select ·", "Notlarla Sohbet": "Chat with Notes", "Temizle": "Clear", "Ara": "Search", "Sor": "Ask", "⚙️ Profil Ayarları": "⚙️ Profile Settings", "Kullanıcı Adınız:": "Your Username:", "Öğrenci ID (Cihaza Sabit):": "Student ID (Fixed to Device):", "🖼️ Profil Fotoğrafı (isteğe bağlı):": "🖼️ Profile Photo (optional):", "📷 Fotoğraf Seç": "📷 Choose Photo", "Kaldır": "Remove", "Görünüm": "Appearance", "Gündüz": "Day", "Gece": "Night", "Otomatik": "Auto", "Vurgu rengi": "Accent color", "🔑 Gemini API Anahtarım (yapay zeka özellikleri için):": "🔑 My Gemini API Key (for AI features):", "Ücretsiz anahtar almak için": "To get a free key, go to", "adresine girin, \"Create API key\" deyin ve anahtarı buraya yapıştırın. Anahtar yalnızca bu cihazda saklanır, kimseyle paylaşılmaz.": ", click \"Create API key\" and paste the key here. The key is stored only on this device and is never shared with anyone.", "Verilerimi / Hesabımı Sil": "Delete My Data / Account", "Sürüm": "Version", "Çıkış Yap": "Sign Out", "Silme işlemleri": "Delete actions", "🗑 Verilerimi Sil (hesabım kalsın)": "🗑 Delete My Data (keep my account)", "⛔ Hesabımı Kalıcı Olarak Sil": "⛔ Permanently Delete My Account", "Notlar, test geçmişi, yanlış defteri, ders programı, hedefler ve arkadaş listesi silinir. Bu işlem geri alınamaz. Sohbet odalarında önceden yazdığın mesajlar silinmez.": "Notes, test history, wrong answers notebook, class schedule, goals and friends list will be deleted. This cannot be undone. Messages you previously wrote in chat rooms are not deleted.", "Vazgeç": "Cancel", "Grup Yönetimi": "Group Management", "6 Haneli Katılım Kodu:": "6-Digit Join Code:", "Grup Üyeleri:": "Group Members:", "🚪 Gruptan Ayrıl": "🚪 Leave Group", "🗑️ Grubu Sil (tüm üyeler için)": "🗑️ Delete Group (for all members)", "🏔️ Odak Zamanı": "🏔️ Focus Time", "Küçült ▾": "Minimize ▾", "☕ 5 dk mola": "☕ 5 min break", "🛋️ 15 dk mola": "🛋️ 15 min break", "Başlat 🚀": "Start 🚀", "Zirveye ulaştın! 🎉": "You reached the summit! 🎉", "Yeni Pomodoro 🚀": "New Pomodoro 🚀", "Bitir": "Finish", "Geri Al": "Undo", "🔐 Şifreni doğrula": "🔐 Confirm your password", "Güvenlik gereği hesabı silmeden önce şifreni yeniden girmen gerekiyor.": "For security, you need to re-enter your password before deleting the account.", "Doğrula ve Sil": "Confirm and Delete", "Arkadaşlarım": "My Friends", "Komut paleti (Ctrl+K)": "Command palette (Ctrl+K)", "Profil Ayarları": "Profile Settings", "Müfredat & Sınav": "Curriculum & Exams", "Sınav geri sayımı": "Exam countdown", "Günün tekrarı": "Today's review", "Ders (isteğe bağlı)": "Subject (optional)", "Pomodoro dersi": "Pomodoro subject", "Dağ ekranını aç": "Open mountain screen", "Not Başlığı (Örn: Fizik Vize Konuları / PDF Adı)": "Note Title (e.g., Physics Midterm Topics / PDF Name)", "Notunuzu yazın veya PDF metnini yapıştırın...": "Write your note or paste PDF text...", "Sesle Yazdır": "Dictate", "🔍 Notlarda ara...": "🔍 Search notes...", "Notlarını sesli dinle": "Listen to your notes", "Grup Adı (Örn: Matematik)": "Group Name (e.g., Math)", "6 Haneli Kod (Örn: 482910)": "6-Digit Code (e.g., 482910)", "Mesaj yaz...": "Type a message...", "Boş bırakırsan yapay zekâ belirler": "If left blank, AI will decide", "Örn: Matematik Vize / Algoritma": "e.g., Math Midterm / Algorithms", "Bölüm": "Department", "Sınav türü": "Exam type", "Ders": "Subject", "Kendi konunu ekle (örn: Türev uygulamaları)": "Add your own topic (e.g., Derivative applications)", "Yeni ders adı (örn: Fizik)": "New subject name (e.g., Physics)", "Sınav adı (örn: YKS, Fizik Vizesi)": "Exam name (e.g., YKS, Physics Midterm)", "Sınav tarihi ve saati": "Exam date and time", "Deneme adı (örn: TYT Deneme 3)": "Mock exam name (e.g., TYT Mock 3)", "Deneme adı": "Mock exam name", "Deneme tarihi": "Mock exam date", "Yanlış katsayısı": "Wrong answer penalty", "Grafikte gösterilecek ders": "Subject to show on chart", "Deneme net grafiği": "Mock exam net chart", "Davet edilecek grup": "Group to invite to", "6 haneli kod": "6-digit code", "Örn: STU-1234": "e.g., STU-1234", "ornek@ogrenci.com": "example@student.com", "Sınav adı (Örn: YKS)": "Exam name (e.g., YKS)", "Örn: YKS": "e.g., YKS", "Örn: 180": "e.g., 180", "Örn: 900": "e.g., 900", "Komut ara": "Search commands", "Komut, not veya rozet ara…": "Search commands, notes or badges…", "Kategori filtresi": "Category filter", "Sonuçlar": "Results", "Kaynak": "Source", "Notlarında ara veya bir soru sor…": "Search your notes or ask a question…", "Arama / soru": "Search / question", "Adınızı girin...": "Enter your name...", "Varsayılan mavi": "Default blue", "İndigo": "Indigo", "Mor": "Purple", "Pembe": "Pink", "Kırmızı": "Red", "Zümrüt": "Emerald", "Camgöbeği": "Cyan", "Göster/Gizle": "Show/Hide", "Zirveye tırmanan dağcı": "Climber ascending to the summit", "Şifren": "Your password", "Firebase başlatılamadı, çevrimdışı mod aktif.": "Firebase could not be started, offline mode is active.", "📴 Çevrimdışı Mod (Yerel)": "📴 Offline Mode (Local)", "⚠️ Hata: {0} (kapatmak için dokunun)": "⚠️ Error: {0} (tap to dismiss)", "(satır {0})": "(line {0})", "Yapay zeka yanıt oluşturamadı.": "AI could not generate a response.", "API anahtarı geçersiz. Profil Ayarları'ndan anahtarı kontrol edin.": "Invalid API key. Check the key in Profile Settings.", "Ücretsiz kullanım kotası doldu. Biraz bekleyip tekrar deneyin.": "Free usage quota exceeded. Wait a bit and try again.", "Google yapay zeka sunucuları şu an çok yoğun. Birkaç kez otomatik denendi ama yanıt alınamadı. Bir iki dakika sonra tekrar deneyin.": "Google's AI servers are very busy right now. Retried automatically several times but got no response. Try again in a minute or two.", "Bu anahtarın izni yok. Yeni bir anahtar oluşturup deneyin. Google'ın mesajı: {0}": "This key doesn't have permission. Create a new key and try again. Google's message: {0}", "Yapay zeka hatası.": "AI error.", "Ağ hatası: {0}": "Network error: {0}", "Google sunucuları yoğun, yeniden deneniyor… ({0}/3)": "Google servers are busy, retrying… ({0}/3)", "Yedek model deneniyor…": "Trying backup model…", "Yapay zeka özellikleri için kendi Gemini API anahtarınızı girmeniz gerekiyor. Sağ üstteki profil butonuna dokunun → \"Gemini API Anahtarım\" alanına yapıştırın. Ücretsiz anahtar: aistudio.google.com/apikey": "To use AI features you need to enter your own Gemini API key. Tap the profile button at the top right → paste it into the \"My Gemini API Key\" field. Free key: aistudio.google.com/apikey", "Bu tarayıcı veya cihaz üzerinden uygulama zaten yüklenmiş.": "The app is already installed on this browser or device.", "⚠️ Cihaz depolaması dolu: son değişiklik kaydedilemedi. Eski not ve dosyaları silin.": "⚠️ Device storage is full: the latest change could not be saved. Delete old notes and files.", "Ders belirtilmemiş": "No subject specified", "Bugün tekrar": "Review today", "Yarın tekrar": "Review tomorrow", "{0} gün sonra tekrar": "Review in {0} days", "gün seri": "day streak", "🍅 {0}/{1} dk": "🍅 {0}/{1} min", "📆 {0}/{1} dk": "📆 {0}/{1} min", "🔁 {0} soru tekrar bekliyor": "🔁 {0} questions awaiting review", "⏳ {0}: {1} gün": "⏳ {0}: {1} days", "Sınav": "Exam", "Bugün": "Today", "Yarın": "Tomorrow", "Harika gidiyorsun! Bugün {0} dk çalıştın.": "You're doing great! You studied {0} min today.", "Bir Pomodoro başlat, bugünün serisini yakala!": "Start a Pomodoro and catch today's streak!", "Bugünkü hedefini tamamladın, tebrikler! 🎉": "You completed today's goal, congratulations! 🎉", "Harika gidiyorsun! Hedefe {0} dk kaldı.": "You're doing great! {0} min left to your goal.", "Bugün hedefin {0} dk. İlk Pomodoro'yu başlatmaya ne dersin?": "Your goal today is {0} min. How about starting the first Pomodoro?", "Ocak": "January", "Şubat": "February", "Mart": "March", "Nisan": "April", "Mayıs": "May", "Haziran": "June", "Temmuz": "July", "Ağustos": "August", "Eylül": "September", "Ekim": "October", "Kasım": "November", "Aralık": "December", "Pzt": "Mon", "Sal": "Tue", "Çar": "Wed", "Per": "Thu", "Cum": "Fri", "Cmt": "Sat", "Paz": "Sun", "Kesikli çizgi: günlük hedef ({0} dk)": "Dashed line: daily goal ({0} min)", "🎯 Haftalık hedef": "🎯 Weekly goal", "{0}/{1} dk · %{2}": "{0}/{1} min · %{2}", "Haftalık hedefini tamamladın! 🎉": "You completed your weekly goal! 🎉", "Hedefe {0} dk kaldı · günde ~{1} dk yeter": "{0} min left to goal · ~{1} min a day is enough", "Haftalık bir hedef koyarsan ilerlemeni burada görürsün.": "If you set a weekly goal, you'll see your progress here.", "＋ Haftalık hedef belirle": "＋ Set weekly goal", "Önceki ay": "Previous month", "Sonraki ay": "Next month", "{0} {1} · {2} dk{3}": "{0} {1} · {2} min{3}", "çalışılan gün": "days studied", "günlük ort.": "daily avg.", "en iyi gün": "best day", "Renk koyulaştıkça günlük hedefe ({0} dk) yaklaşırsın.": "The darker the color, the closer you are to the daily goal ({0} min).", "Renk, ayın en verimli gününe göre koyulaşır.": "The color darkens relative to the month's most productive day.", "🗓️ Aylık Görünüm": "🗓️ Monthly View", "son 30 gün": "last 30 days", "Pomodoroyu başlatırken bir ders adı yaz; burada hangi derse ne kadar çalıştığını ve hangi derste yanlışların biriktiğini görürsün.": "Enter a subject name when starting the Pomodoro; here you'll see how much you studied each subject and which subject accumulates wrong answers.", "{0} dk çalışma": "{0} min of study", "En çok çalıştığın ders: {0} ({1} dk).": "Subject you studied most: {0} ({1} min).", "En çok yanlış biriken ders: {0} ({1} soru).{2}": "Subject with the most wrong answers: {0} ({1} questions).{2}", "Ona biraz daha zaman ayırmayı düşünebilirsin.": "You might consider giving it a bit more time.", "Bu hafta {0} dk çalıştın ({1} gün){2}.{3}{4}": "You studied {0} min this week ({1} days){2}.{3}{4}", ", geçen haftaya göre {0}{1} dk": ", {0}{1} min compared to last week", "Test ortalaman %{0}.": "Your test average is %{0}.", "En çok yanlış: {0}.": "Most wrong: {0}.", "{0}{1} geçen haftaya göre": "{0}{1} vs. last week", "çalışma": "study", "📚 En çok çalıştığın ders: {0} ({1} dk)": "📚 Subject you studied most: {0} ({1} min)", "📕 En çok yanlış yaptığın ders: {0} ({1} soru)": "📕 Subject with the most mistakes: {0} ({1} questions)", "Pomodoroya ders adı yazarsan burada derse göre dökümü görürsün.": "If you enter a subject name for the Pomodoro, you'll see a breakdown by subject here.", "Bu hafta henüz çalışma kaydın yok. İlk pomodoroyu başlat!": "You have no study records this week yet. Start your first Pomodoro!", "📰 Haftalık özet: {0}": "📰 Weekly summary: {0}", "📰 Haftalık özetin hazır": "📰 Your weekly summary is ready", "İlk Adım": "First Step", "İlk notunu ekle.": "Add your first note.", "Not Avcısı": "Note Hunter", "Arşivci": "Archivist", "İlk Dinleme": "First Listen", "Bir notu baştan sona sesli dinle.": "Listen to a note from start to finish.", "Dinleyici": "Listener", "10 notu baştan sona dinle.": "Listen to 10 notes from start to finish.", "100 Not Dinlendi": "100 Notes Listened", "Toplam 100 notu dinle.": "Listen to 100 notes in total.", "3 gün seri": "3-day streak", "{0} gün": "{0} days", "3 gün üst üste çalış.": "Study 3 days in a row.", "7 gün seri": "7-day streak", "7 gün üst üste çalış.": "Study 7 days in a row.", "İki Hafta Disiplini": "Two Weeks of Discipline", "14 gün üst üste çalış.": "Study 14 days in a row.", "30 gün seri": "30-day streak", "30 gün üst üste çalış.": "Study 30 days in a row.", "Yüzüncü Gün": "The Hundredth Day", "100 gün üst üste çalış.": "Study 100 days in a row.", "İlk Saat": "First Hour", "Toplam 60 dakika odaklan.": "Focus for 60 minutes in total.", "Toplam 10 saat odaklan.": "Focus for 10 hours in total.", "Odaklanma Ustası": "Focus Master", "Toplam 50 saat odaklan.": "Focus for 50 hours in total.", "Toplam 100 saat odaklan.": "Focus for 100 hours in total.", "İlk Test": "First Test", "İlk testini bitir.": "Finish your first test.", "Test Uzmanı": "Test Expert", "Tam İsabet": "Perfect Score", "En az 3 soruluk bir testi hatasız bitir.": "Finish a test of at least 3 questions with no mistakes.", "100 doğru cevap": "100 correct answers", "Toplam 100 doğru cevap ver.": "Give 100 correct answers in total.", "500 doğru cevap": "500 correct answers", "Toplam 500 doğru cevap ver.": "Give 500 correct answers in total.", "10 soru öğrenildi": "10 questions learned", "Yanlış defterinde 10 soruyu tam öğren (aralıklı tekrarı tamamla).": "Fully learn 10 questions in the wrong answers notebook (complete spaced repetition).", "Günlük hedefi 5 kez tamamla": "Complete the daily goal 5 times", "Günlük hedefini 5 farklı gün tamamla.": "Complete your daily goal on 5 different days.", "20 flash kart üret": "Generate 20 flashcards", "Toplam 20 flash kart üret.": "Generate 20 flashcards in total.", "Gece Kuşu": "Night Owl", "Gece 23:00 - 05:00 arasında 5 Pomodoro tamamla.": "Complete 5 Pomodoros between 23:00 and 05:00.", "Efsane": "Legende", "Diğer 24 rozetin hepsini kazan.": "Gewinne alle übrigen 24 Abzeichen.", "Bronz": "Bronze", "Gümüş": "Silber", "Altın": "Gold", "🏅 Yeni rozet: {0} {1}{2}": "🏅 Neues Abzeichen: {0} {1}{2}", "Kazanılan rozet sayısı": "Anzahl verdienter Abzeichen", "kazanıldı": "verdient", "✓ Kazanıldı": "✓ Verdient", "İlerleme: {0} / {1}": "Fortschritt: {0} / {1}", "bugün": "heute", "test başarısı": "Testerfolg", "{0} kayıt": "{0} Einträge", "Henüz test çözmedin. Soru & Test sekmesinden bir test üretip çöz, sonuçların burada birikir.": "Du hast noch keinen Test gelöst. Erstelle im Tab „Fragen & Test“ einen Test und löse ihn, dann sammeln sich hier deine Ergebnisse.", "{0} · Flash kart · {1} kart": "{0} · Karteikarte · {1} Karten", "Defter tekrarı": "Heftwiederholung", "Deneme": "Probeprüfung", "Bilgi": "Wissen", "· Net {0}": "· Netto {0}", "Diğer yanlışlar": "Weitere Fehler", "Bir teste bağlanamayan eski kayıtlar": "Alte Einträge, die keinem Test zugeordnet werden können", "· 🏅 {0} öğrenildi": "· 🏅 {0} gelernt", "Soru defterden çıkarıldı": "Frage aus dem Heft entfernt", "Bu sorunun dersi (boş bırakırsan \"Ders belirtilmemiş\" olur):": "Fach dieser Frage (wenn leer, wird es „Kein Fach angegeben“):", "Dersi değiştir": "Fach ändern", "🔁 {0} · seviye {1}{2}/{3}": "🔁 {0} · Stufe {1}{2}/{3}", "✓ Doğru: {0}": "✓ Richtig: {0}", "✕ Senin cevabın: {0}": "✕ Deine Antwort: {0}", "Öğrendim, sil": "Gelernt, löschen", "🔁 Bu yanlışları çöz": "🔁 Diese Fehler üben", "🔁 Kartları tekrar et": "🔁 Karten wiederholen", "✕ Kapat": "✕ Schließen", "Bu testte yanlışın yok ya da hepsini öğrendin. 🎉": "In diesem Test hast du keine Fehler oder du hast alle gelernt. 🎉", "{0} · Yanlışlar": "{0} · Fehler", "← Dersler": "← Fächer", "Bu derste yanlışın kalmadı. 🎉": "In diesem Fach sind keine Fehler mehr übrig. 🎉", "Yanlış yaptığın sorular burada birikir. Şimdilik defterin temiz! 🎉": "Falsch beantwortete Fragen sammeln sich hier. Dein Heft ist im Moment sauber! 🎉", "🔔 Bugün tekrar zamanı: {0} soru": "🔔 Heute ist Wiederholungszeit: {0} Fragen", "Aralıklı tekrar: yanlışlar 1 → 3 → 7 → 14 → 30 gün aralıklarla yeniden sorulur. Beş kez doğru bilirsen defterden \"öğrenildi\" olarak çıkar.": "Intervallwiederholung: Fehler werden im Abstand von 1 → 3 → 7 → 14 → 30 Tagen erneut gefragt. Wenn du sie fünfmal richtig weißt, verschwinden sie als „gelernt“ aus dem Heft.", "Günün Tekrarı": "Wiederholung des Tages", "🔁 Testleri çöz": "🔁 Tests lösen", "✅ Bugün tekrar edilecek soru yok": "✅ Heute sind keine Fragen zu wiederholen", "Sıradaki tekrar: {0} ({1} soru).": "Nächste Wiederholung: {0} ({1} Fragen).", "yarın": "morgen", "{0} gün sonra": "in {0} Tagen", "Teste göre": "Nach Test", "Derse göre": "Nach Fach", "· 🔔 {0} tekrar bekliyor": "· 🔔 {0} warten auf Wiederholung", "👆 Yukarıdan bir teste dokun, o testte yanlış yaptığın sorular burada açılsın.": "👆 Tippe oben auf einen Test, dann öffnen sich hier die Fragen, die du darin falsch hattest.", "🔁 Tüm yanlışlarımı çöz ({0})": "🔁 Alle meine Fehler lösen ({0})", "Yanlış Defterim": "Mein Fehlerheft", "🗑 Defteri Temizle": "🗑 Heft leeren", "Yanlış defterindeki tüm sorular silinsin mi?": "Sollen alle Fragen im Fehlerheft gelöscht werden?", "Yanlış defteri temizlendi": "Fehlerheft geleert", "Hazırsın! 🎯": "Du bist bereit! 🎯", "Bu sitenin adresi ({0}) Firebase'de yetkili alan adları arasında değil. Çözüm: Firebase Console → Authentication → Settings → Authorized domains → \"Add domain\" ile {1} adresini ekleyin.": "Die Adresse dieser Seite ({0}) gehört nicht zu den autorisierten Domains in Firebase. Lösung: Firebase Console → Authentication → Settings → Authorized domains → füge {1} mit „Add domain“ hinzu.", "Google girişi Firebase'de etkin değil. Çözüm: Firebase Console → Authentication → Sign-in method → Google → Enable.": "Die Google-Anmeldung ist in Firebase nicht aktiviert. Lösung: Firebase Console → Authentication → Sign-in method → Google → Enable.", "Giriş penceresi kapatıldı. Tekrar deneyin.": "Das Anmeldefenster wurde geschlossen. Versuche es erneut.", "İnternet bağlantısı hatası. Bağlantınızı kontrol edip tekrar deneyin.": "Internetverbindungsfehler. Prüfe deine Verbindung und versuche es erneut.", "Tarayıcınız çerez/depolamayı engelliyor. Çerezleri açın veya Chrome/Safari ile deneyin.": "Dein Browser blockiert Cookies/Speicher. Erlaube Cookies oder versuche es mit Chrome/Safari.", "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.": "Zu viele Versuche. Warte kurz und versuche es erneut.", "E-posta veya şifre hatalı. Şifreni unuttuysan \"Şifremi unuttum\"a dokunabilirsin. Google ile kayıt olduysan \"Google ile Devam Et\"i kullan.": "E-Mail oder Passwort falsch. Wenn du dein Passwort vergessen hast, tippe auf „Passwort vergessen“. Wenn du dich mit Google registriert hast, nutze „Weiter mit Google“.", "E-posta adresi geçersiz görünüyor. Kontrol edip tekrar dene.": "Die E-Mail-Adresse scheint ungültig zu sein. Prüfe sie und versuche es erneut.", "Bu e-posta ile zaten bir hesap var. \"Giriş Yap\"ı kullan; şifreni unuttuysan \"Şifremi unuttum\"a dokun.": "Mit dieser E-Mail gibt es bereits ein Konto. Nutze „Anmelden“; wenn du dein Passwort vergessen hast, tippe auf „Passwort vergessen“.", "Şifre çok zayıf. En az 6 karakter kullan.": "Das Passwort ist zu schwach. Verwende mindestens 6 Zeichen.", "Bu hesap devre dışı bırakılmış.": "Dieses Konto wurde deaktiviert.", "Şifreni yaz.": "Gib dein Passwort ein.", "Güvenlik için yeniden giriş gerekiyor. Çıkış yapıp tekrar giriş yap, hemen ardından işlemi yenile.": "Aus Sicherheitsgründen ist eine erneute Anmeldung nötig. Melde dich ab und wieder an und wiederhole danach sofort den Vorgang.", "Bilinmeyen hata": "Unbekannter Fehler", "Google ile giriş hatası: {0}": "Fehler bei der Google-Anmeldung: {0}", "Google girişi dosya olarak açılan sayfada çalışmaz. Uygulamayı https:// adresinden (örn. Firebase Hosting, GitHub Pages, Netlify) açın.": "Die Google-Anmeldung funktioniert nicht auf einer als Datei geöffneten Seite. Öffne die App über eine https://-Adresse (z. B. Firebase Hosting, GitHub Pages, Netlify).", "Firebase kütüphanesi yüklenemedi (internet veya reklam engelleyici olabilir).": "Die Firebase-Bibliothek konnte nicht geladen werden (Internet oder Werbeblocker könnten die Ursache sein).", "Giriş servisi başlatılamadı: {0}": "Der Anmeldedienst konnte nicht gestartet werden: {0}", "Google, uygulama içi tarayıcılardan girişe izin vermez. Sağ üstten \"Tarayıcıda aç\" diyerek Chrome/Safari ile açın.": "Google erlaubt keine Anmeldung aus In-App-Browsern. Tippe oben rechts auf „Im Browser öffnen“ und öffne die App mit Chrome/Safari.", "E-posta ve şifre girin.": "Gib E-Mail und Passwort ein.", "Giriş başarısız: {0}": "Anmeldung fehlgeschlagen: {0}", "Kayıt olma başarısız: {0}": "Registrierung fehlgeschlagen: {0}", "Önce yukarıdaki e-posta alanına adresini yaz, sonra \"Şifremi unuttum\"a dokun.": "Gib zuerst oben deine E-Mail-Adresse ein und tippe dann auf „Passwort vergessen“.", "Giriş servisi hazır değil. İnternet bağlantını kontrol edip tekrar dene.": "Der Anmeldedienst ist nicht bereit. Prüfe deine Internetverbindung und versuche es erneut.", "Şifre sıfırlama bağlantısı {0} adresine gönderildi. Gelen kutunda yoksa spam / gereksiz klasörüne de bak. Bağlantıdan yeni şifreni belirledikten sonra buradan giriş yapabilirsin. Not: Google ile giriş yaptıysan şifren yoktur, \"Google ile Devam Et\"i kullan.": "Der Link zum Zurücksetzen des Passworts wurde an {0} gesendet. Falls er nicht im Posteingang ist, schau auch im Spam-/Junk-Ordner nach. Nachdem du über den Link ein neues Passwort festgelegt hast, kannst du dich hier anmelden. Hinweis: Wenn du dich mit Google angemeldet hast, hast du kein Passwort; nutze „Weiter mit Google“.", "Sıfırlama e-postası gönderilemedi: {0}": "Die E-Mail zum Zurücksetzen konnte nicht gesendet werden: {0}", "Çıkış yapılıyor...": "Abmeldung läuft...", "📴 Yerel mod (giriş yapılmadı)": "📴 Lokaler Modus (nicht angemeldet)", "📴 Çevrimdışı: bağlanınca eşitlenecek": "📴 Offline: Synchronisierung folgt bei Verbindung", "☁️ Bulut Aktif": "☁️ Cloud aktiv", "📴 Bulut yazılamadı (yerel kayıt güvende)": "📴 Cloud-Schreiben fehlgeschlagen (lokale Speicherung ist sicher)", "Eski verilerin yeni sisteme taşındı ✅": "Deine alten Daten wurden ins neue System übernommen ✅", "Grup": "Gruppe", "⚠️ Bulut okunamadı: {0}": "⚠️ Cloud konnte nicht gelesen werden: {0}", "👑 \"{0}\" grubunun yöneticisi artık sensin": "👑 Du bist jetzt Admin der Gruppe „{0}“", "Sistem": "System", "başka bir üye": "ein anderes Mitglied", "👑 {0} gruptan ayrıldı, yönetimi {1} devraldı.": "👑 {0} hat die Gruppe verlassen, {1} hat die Leitung übernommen.", "Aktif Oda: {0}": "Aktiver Raum: {0}", "Dosya çok büyük ({0} MB). En fazla {1} MB eklenebilir.": "Die Datei ist zu groß ({0} MB). Maximal {1} MB können angehängt werden.", "Mikrofon izni verilmedi. Tarayıcı ayarlarından (adres çubuğundaki kilit simgesi) bu site için mikrofona izin verin.": "Mikrofonerlaubnis nicht erteilt. Erlaube das Mikrofon für diese Seite in den Browsereinstellungen (Schloss-Symbol in der Adressleiste).", "Mikrofon bulunamadı veya başka bir uygulama kullanıyor.": "Mikrofon nicht gefunden oder wird von einer anderen App verwendet.", "Ses tanıma için internet bağlantısı gerekiyor. Bağlantınızı kontrol edin.": "Für die Spracherkennung ist eine Internetverbindung nötig. Prüfe deine Verbindung.", "Bu cihaz Türkçe ses tanımayı desteklemiyor.": "Dieses Gerät unterstützt keine türkische Spracherkennung.", "Ses algılanamadı ({0}). Tekrar deneyin.": "Es wurde keine Sprache erkannt ({0}). Versuche es erneut.", "⏹ Durdur (dinleniyor...)": "⏹ Stopp (hört zu...)", "Ses tanıma başlatılamadı: {0}": "Die Spracherkennung konnte nicht gestartet werden: {0}", "Bu tarayıcı sesle yazmayı desteklemiyor. Android'de Chrome, iPhone'da Safari kullanın. (Ana ekrana eklenmiş uygulamada ve Firefox'ta çalışmayabilir.)": "Dieser Browser unterstützt keine Spracheingabe. Nutze Chrome unter Android und Safari auf dem iPhone. (In einer zum Startbildschirm hinzugefügten App und in Firefox funktioniert es eventuell nicht.)", "Ses çalınamadı:": "Ton konnte nicht abgespielt werden:", "Kapatmak için dokunun": "Zum Schließen tippen", "⚠️ Bu tarayıcı sistem bildirimini desteklemiyor. iPhone'da siteyi Safari'de açıp Paylaş → \"Ana Ekrana Ekle\" ile yükleyin ve oradan açın. Bu durumda dersler için ekranda uyarı ve ses yine çalışır.": "⚠️ Dieser Browser unterstützt keine Systembenachrichtigungen. Öffne die Seite auf dem iPhone in Safari, installiere sie über Teilen → „Zum Home-Bildschirm“ und öffne sie von dort. Dann funktionieren Erinnerungen und Ton für Fächer weiterhin auf dem Bildschirm.", "✅ Bildirimler açık.": "✅ Benachrichtigungen sind aktiviert.", "⛔ Bildirimler engellenmiş. Tarayıcı/telefon ayarlarından bu site için bildirime izin verin.": "⛔ Benachrichtigungen sind blockiert. Erlaube Benachrichtigungen für diese Seite in den Browser-/Handyeinstellungen.", "🔕 Bildirim izni henüz verilmedi.": "🔕 Die Benachrichtigungserlaubnis wurde noch nicht erteilt.", "🔔 Test bildirimi": "🔔 Testbenachrichtigung", "Bildirimler ve ses çalışıyor. Ders vakti böyle haber verilecek.": "Benachrichtigungen und Ton funktionieren. So wirst du zur Unterrichtszeit erinnert.", "Bu tarayıcı ekranı açık tutmayı desteklemiyor.": "Dieser Browser unterstützt kein Wachhalten des Bildschirms.", "⚠️ VAPID anahtarı koda henüz eklenmemiş (kurulum adımı).": "⚠️ Der VAPID-Schlüssel wurde noch nicht in den Code eingefügt (Einrichtungsschritt).", "⚠️ Bulut bağlantısı hazır değil, biraz sonra tekrar deneyin.": "⚠️ Die Cloud-Verbindung ist nicht bereit, versuche es gleich noch einmal.", "⚠️ Bu cihaz/tarayıcı push desteklemiyor. iPhone'da önce \"Ana Ekrana Ekle\" yapın.": "⚠️ Dieses Gerät/dieser Browser unterstützt kein Push. Nutze auf dem iPhone zuerst „Zum Home-Bildschirm“.", "⛔ Bildirim izni verilmedi.": "⛔ Benachrichtigungserlaubnis nicht erteilt.", "⚠️ Anahtar alınamadı.": "⚠️ Schlüssel konnte nicht abgerufen werden.", "✅ Arka plan bildirimi açık: uygulama kapalıyken de ders uyarısı gelir.": "✅ Hintergrundbenachrichtigung aktiv: Du bekommst Fach-Erinnerungen auch bei geschlossener App.", "⚠️ Açılamadı: {0}": "⚠️ Konnte nicht aktiviert werden: {0}", "✅ Arka plan bildirimi açık.": "✅ Hintergrundbenachrichtigung aktiv.", "Lütfen ders adı girin!": "Bitte gib einen Fachnamen ein!", "Ders başarıyla programa eklendi!": "Fach wurde erfolgreich zum Plan hinzugefügt!", "Lütfen önce ders programı görseli seçin!": "Bitte wähle zuerst ein Stundenplan-Bild aus!", "⏳ Fotoğraf Taranıyor...": "⏳ Foto wird gescannt...", "Yapay zeka yanıtı okunamadı (JSON bozuk).": "Die KI-Antwort konnte nicht gelesen werden (JSON defekt).", "Tebrikler! Fotoğraftan başarıyla {0} adet ders programa eklendi.": "Glückwunsch! Aus dem Foto wurden {0} Fächer erfolgreich zum Plan hinzugefügt.", "Fotoğraf okunamadı veya yapay zeka beklenen formatta yanıt vermedi. Daha net bir fotoğrafla tekrar deneyin.": "Das Foto konnte nicht gelesen werden oder die KI hat nicht im erwarteten Format geantwortet. Versuche es mit einem klareren Foto erneut.", "Hata oluştu.": "Ein Fehler ist aufgetreten.", "Ders silindi": "Fach gelöscht", "🗓️ {0} | ⏰ {1} (🔔 {2} dk önce)": "🗓️ {0} | ⏰ {1} (🔔 {2} Min. vorher)", "Sil": "Löschen", "Takvime aktarılacak ders veya sınav tarihi yok. Önce ders ekle ya da Hedeflerim'de sınav tarihi gir.": "Es gibt kein Fach und kein Prüfungsdatum zum Exportieren in den Kalender. Füge zuerst ein Fach hinzu oder gib bei „Meine Ziele“ ein Prüfungsdatum ein.", "{0} etkinlik takvim dosyasına yazıldı 📅": "{0} Termine in die Kalenderdatei geschrieben 📅", "\"{0}\" dersinin başlamasına {1} dk kaldı!": "Das Fach „{0}“ beginnt in {1} Min.!", "\"{0}\" dersi başladı!": "Das Fach „{0}“ hat begonnen!", "🔔 DERS VAKTİ YAKLAŞIYOR!": "🔔 UNTERRICHTSZEIT NAHT!", "{0} dk'lık oturum {1} önce bitmişti. Bu süreyi çalışma olarak eklemek ister misin?": "Die {0}-Min.-Sitzung ist vor {1} zu Ende gegangen. Möchtest du diese Zeit als Lernzeit hinzufügen?", "Süre eklendi ✅": "Zeit hinzugefügt ✅", "Süre eklenmedi": "Zeit nicht hinzugefügt", "🏔️ Zirveye ulaştın!": "🏔️ Du hast den Gipfel erreicht!", "{0} dk odaklandın. Biraz mola vermeye ne dersin?": "Du hast dich {0} Min. lang fokussiert. Wie wäre es mit einer kleinen Pause?", "Günlük hedefini tamamladın! 🎉": "Du hast dein Tagesziel erreicht! 🎉", "Durdur": "Stopp", "Mola · {0} dk kaldı": "Pause · noch {0} Min.", "Molayı Bitir": "Pause beenden", "☕ Mola Zamanı": "☕ Pausenzeit", "Zirveye {0} dk kaldı · %{1}": "{0} min to the summit · %{1}", "Başlat ve zirveye tırmanışa geç": "Starte und beginne den Aufstieg zum Gipfel", "{0} dk boyunca odaklandın.{1}": "Du hast dich {0} Min. lang fokussiert.{1}", "Günlük hedefini de tamamladın! 🏆": "Du hast auch dein Tagesziel erreicht! 🏆", "Bugün {0}/{1} dk.": "Heute {0}/{1} Min.", "Mola bitti ☕": "Pause vorbei ☕", "Hazır olduğunda yeni bir tırmanışa başla.": "Starte einen neuen Aufstieg, wenn du bereit bist.", "☕ Mola bitti": "☕ Pause vorbei", "Yeni bir pomodoroya hazır mısın?": "Bereit für ein neues Pomodoro?", "Sayaç durdurulsun mu? Bu oturum kaydedilmeyecek.": "Timer stoppen? Diese Sitzung wird nicht gespeichert.", "Gün: {0}dk | Hafta: {1}dk": "Tag: {0} Min. | Woche: {1} Min.", "yükleniyor": "lädt", "🏆 Geçen haftanın birincisi: {0} ({1} dk)": "🏆 Erster der letzten Woche: {0} ({1} Min.)", "· düzenlendi": "· bearbeitet", "(görsel bu cihazda yok)": "(Bild ist auf diesem Gerät nicht vorhanden)", "Durdur:": "Stopp:", "Dinle:": "Anhören:", "Not": "Notiz", "💾 Değişiklikleri Kaydet": "💾 Änderungen speichern", "Not düzenleniyor ✏️": "Notiz wird bearbeitet ✏️", "⚠️ Dosya yalnızca bu oturumda saklanabildi (tarayıcı depolamayı engelliyor).": "⚠️ Die Datei konnte nur für diese Sitzung gespeichert werden (der Browser blockiert den Speicher).", "Lütfen başlık, içerik veya dosya ekleyin!": "Bitte füge Titel, Inhalt oder eine Datei hinzu!", "Başlıksız Not": "Notiz ohne Titel", "Not güncellendi ✅": "Notiz aktualisiert ✅", "Not silindi": "Notiz gelöscht", "Not bulunmuyor.": "Keine Notizen vorhanden.", "🗂️ {0} flash kart hazır": "🗂️ {0} Karteikarten bereit", "Kartlar Yanlış Defterine eklendi ve aralıklı tekrar sistemine girdi: bugün tekrar edilecek, doğru bildikçe 1 → 3 → 7 → 14 → 30 gün aralıklarla geri gelecek.": "Die Karten wurden dem Fehlerheft hinzugefügt und in die Intervallwiederholung aufgenommen: Sie sind heute zu wiederholen und kommen bei richtigen Antworten im Abstand von 1 → 3 → 7 → 14 → 30 Tagen wieder.", "… ve {0} kart daha": "… und {0} weitere Karten", "📈 Gelişim'de tekrar et": "📈 Im Fortschritt wiederholen", "✨ Yeni kart üret": "✨ Neue Karten erstellen", "· Deneme Sınavı": "· Probeprüfung", "· Bilgi Kartları": "· Wissenskarten", "🔊 Dinle": "🔊 Anhören", "Sesli oynat / Podcast modu": "Vorlesen / Podcast-Modus", "Sesli oynat, podcast modu": "Vorlesen, Podcast-Modus", "{0} şıkkı, {1}": "Option {0}, {1}", "Doğru cevap {0} şıkkı, {1}. {2}": "Richtige Antwort ist Option {0}, {1}. {2}", "Soru {0}{1}": "Frage {0}{1}", "Sonraki": "Weiter", "📊 Analize dön": "📊 Zurück zur Analyse", "(Yanıtınız)": "(Deine Antwort)", "✓ Doğru cevap": "✓ Richtige Antwort", "✕ Yanlış": "✕ Falsch", "Bu soruyu boş bıraktın.": "Du hast diese Frage leer gelassen.", "Kartı çevir": "Karte umdrehen", "↻ Cevabı görmek için karta dokun": "↻ Tippe auf die Karte, um die Antwort zu sehen", "Cevapta olması gerekenler": "Das sollte in der Antwort stehen", "↻ Soruya dönmek için dokun": "↻ Tippe, um zur Frage zurückzukehren", "Bu kartı değerlendirmeden geçtin (boş).": "Du hast diese Karte ohne Bewertung übersprungen (leer).", "Kendi değerlendirmen: {0}": "Deine eigene Bewertung: {0}", "✓ Doğru bildim": "✓ Wusste ich", "✕ Yanlış bildim": "✕ Wusste ich nicht", "Önce cevabı düşün, sonra karta dokunup kontrol et.": "Überlege zuerst die Antwort, tippe dann auf die Karte und prüfe sie.", "Cevabın nasıldı?": "Wie war deine Antwort?", "{0} soru boş. Yine de bitirilsin mi?": "{0} Fragen sind leer. Trotzdem beenden?", "Sınavı bitirmek istediğine emin misin? Sonra cevap değiştiremezsin.": "Bist du sicher, dass du die Prüfung beenden willst? Danach kannst du keine Antworten mehr ändern.", "Tekrar: {0}": "Wiederholung: {0}", "{0} soru başa döndü": "{0} Fragen zurück auf Anfang", "{0} soru öğrenildi 🎉": "{0} Fragen gelernt 🎉", "Sonuç kaydedilemedi": "Ergebnis konnte nicht gespeichert werden", "📊 Test Analizi": "📊 Testanalyse", "Doğru": "Richtig", "Yanlış": "Falsch", "Boş": "Leer", "Net": "Netto", "Net = Doğru − Yanlış ÷ {0} (YKS usulü)": "Netto = Richtig − Falsch ÷ {0} (YKS-Methode)", "Doğru/yanlış, kendi değerlendirmene göre hesaplandı.": "Richtig/Falsch wurde nach deiner eigenen Bewertung berechnet.", "Soru {0}{1} – incele": "Frage {0}{1} – ansehen", "🎉 Harika! Konuya çok iyi hâkimsin.": "🎉 Super! Du beherrschst den Stoff sehr gut.", "👍 İyi gidiyorsun, yanlışlarına bir göz at.": "👍 Das läuft gut, schau dir deine Fehler an.", "💪 Biraz daha tekrar iyi gelir. Yanlışlarının açıklamalarını incele.": "💪 Etwas mehr Wiederholung tut gut. Sieh dir die Erklärungen zu deinen Fehlern an.", "🔍 Soruları İncele": "🔍 Fragen ansehen", "🔁 Tekrar Çöz": "🔁 Erneut lösen", "✨ Yeni Test": "✨ Neuer Test", "Testten çıkılsın mı? İlerlemen kaybolacak.": "Test verlassen? Dein Fortschritt geht verloren.", "⏰ Süre doldu: sınav bitirildi": "⏰ Zeit abgelaufen: Prüfung beendet", "Dosya/Kaynak yapay zekaya yükleniyor ve {0} kademesine uygun {1} adet {2} seviye soru hazırlanıyor...": "Datei/Quelle wird zur KI hochgeladen und {1} Fragen auf dem Niveau {2} für die Stufe {0} werden vorbereitet...", "Yüklenen Dosya / Kaynak": "Hochgeladene Datei / Quelle", "Notların tamamı sığmadı: ilk {0} not kullanıldı. Daha iyi sonuç için tek bir not seçebilirsin.": "Nicht alle Notizen passten hinein: Es wurden die ersten {0} Notizen verwendet. Für ein besseres Ergebnis kannst du eine einzelne Notiz auswählen.", "Bu fotoğraf okunamadı. Başka bir görsel deneyin.": "Dieses Foto konnte nicht gelesen werden. Versuche ein anderes Bild.", "İsim boş bırakılamaz!": "Der Name darf nicht leer sein!", "Henüz eklenmiş arkadaşınız yok.": "Du hast noch keine Freunde hinzugefügt.", "Bekleyen istek yok.": "Keine ausstehenden Anfragen.", "Onayla": "Bestätigen", "Reddet": "Ablehnen", "Geçersiz ID. Örnek: STU-1234": "Ungültige ID. Beispiel: STU-1234", "Kendinizi ekleyemezsiniz.": "Du kannst dich nicht selbst hinzufügen.", "Bu kişi zaten arkadaş listenizde.": "Diese Person ist bereits in deiner Freundesliste.", "Bu kişi size zaten istek göndermiş. Aşağıdaki \"Gelen İstekler\"den onaylayabilirsiniz.": "Diese Person hat dir bereits eine Anfrage geschickt. Du kannst sie unten unter „Eingehende Anfragen“ bestätigen.", "İnternet bağlantısı yok.": "Keine Internetverbindung.", "Arkadaş eklemek için giriş yapmalısınız.": "Um Freunde hinzuzufügen, musst du angemeldet sein.", "Bu ID ile kayıtlı bir öğrenci bulunamadı.": "Es wurde kein Schüler mit dieser ID gefunden.", "Arkadaşlık isteği başarıyla gönderildi!": "Freundschaftsanfrage erfolgreich gesendet!", "Bu kişiye zaten bir istek göndermiş olabilirsiniz.": "Du hast dieser Person eventuell schon eine Anfrage geschickt.", "İstek gönderilirken bir hata oluştu.": "Beim Senden der Anfrage ist ein Fehler aufgetreten.", "Hedefler kaydedildi": "Ziele gespeichert", "Süper Öğrenci'de arkadaşım ol! ID'm: {0} {1}?davet={2}": "Sei mein Freund bei Süper Öğrenci! Meine ID: {0} {1}?davet={2}", "Süper Öğrenci'de \"{0}\" çalışma grubuna katıl! Kod: {1} {2}?grup={3}": "Tritt der Lerngruppe „{0}“ bei Süper Öğrenci bei! Code: {1} {2}?grup={3}", "Kopyalayın:": "Kopieren:", "Davet metni kopyalandı": "Einladungstext kopiert", "Henüz grubun yok": "Du hast noch keine Gruppe", "ID kopyalandı": "ID kopiert", "Süper Öğrenci daveti": "Einladung zu Süper Öğrenci", "Grup kodu kopyalandı": "Gruppencode kopiert", "Kod 6 haneli olmalı": "Der Code muss 6-stellig sein", "Davet hazır: \"İstek At\"a bas": "Einladung bereit: Tippe auf „Anfrage senden“", "Kod girildi: \"Katıl\"a bas": "Code eingegeben: Tippe auf „Beitreten“", "Onaylandı, ancak karşı tarafa bildirilemedi. İnternetinizi kontrol edip tekrar deneyin.": "Bestätigt, aber die andere Seite konnte nicht benachrichtigt werden. Prüfe dein Internet und versuche es erneut.", "\"{0}\" arkadaş listenizden çıkarılsın mı?": "„{0}“ aus deiner Freundesliste entfernen?", "Bulut (Firestore kuralları) silmeye izin vermedi.": "Die Cloud (Firestore-Regeln) hat das Löschen nicht erlaubt.", "Doğrulama penceresi kapatıldı. Hiçbir şey silinmedi.": "Das Bestätigungsfenster wurde geschlossen. Es wurde nichts gelöscht.", "Not: bulut verilerin silindi, yalnızca hesap kaydı kaldı. İşlemi tekrar deneyebilirsin.": "Hinweis: Deine Cloud-Daten wurden gelöscht, nur der Kontoeintrag ist übrig. Du kannst den Vorgang erneut versuchen.", "Silme işlemi tamamlanamadı: {0}": "Löschvorgang konnte nicht abgeschlossen werden: {0}", "Hesabın ve buluttaki TÜM verilerin (notlar, test geçmişi, yanlış defteri, ders programı, hedefler, arkadaş listesi, profil) kalıcı olarak silinecek. Bu işlem GERİ ALINAMAZ. Devam edilsin mi?": "Dein Konto und ALLE deine Cloud-Daten (Notizen, Testverlauf, Fehlerheft, Stundenplan, Ziele, Freundesliste, Profil) werden endgültig gelöscht. Dies kann NICHT RÜCKGÄNGIG gemacht werden. Fortfahren?", "Bu cihazdaki {0}TÜM verilerin (notlar, test geçmişi, yanlış defteri, ders programı, hedefler, arkadaş listesi) silinecek. {1} Bu işlem GERİ ALINAMAZ. Devam edilsin mi?": "ALLE deine Daten auf diesem Gerät {0}(Notizen, Testverlauf, Fehlerheft, Stundenplan, Ziele, Freundesliste) werden gelöscht. {1} Dies kann NICHT RÜCKGÄNGIG gemacht werden. Fortfahren?", "Hesabın kalır, sıfırdan başlarsın.": "Dein Konto bleibt bestehen, du fängst von vorn an.", "Onaylamak için SİL yaz:": "Tippe LÖSCHEN zur Bestätigung:", "Onaylanmadı, hiçbir şey silinmedi.": "Nicht bestätigt, es wurde nichts gelöscht.", "[Kod: {0}]": "[Code: {0}]", "👑(Yönetici)": "👑(Admin)", "Yönet": "Verwalten", "Lütfen geçerli bir grup adı girin!": "Bitte gib einen gültigen Gruppennamen ein!", "Grup kurmak için giriş yapmış ve internete bağlı olmalısın.": "Zum Gründen einer Gruppe musst du angemeldet und mit dem Internet verbunden sein.", "Bu isimde bir grubun zaten var. Başka bir ad deneyin.": "Du hast bereits eine Gruppe mit diesem Namen. Versuche einen anderen Namen.", "✅ Grup kuruldu · Kod: {0} (kopyalandı)": "✅ Gruppe gegründet · Code: {0} (kopiert)", "Grup kurulamadı: {0}": "Gruppe konnte nicht gegründet werden: {0}", "izin yok (Firestore kuralları).": "keine Berechtigung (Firestore-Regeln).", "bağlantı hatası.": "Verbindungsfehler.", "Lütfen 6 haneli grup kodunu girin!": "Bitte gib den 6-stelligen Gruppencode ein!", "Gruba katılmak için giriş yapmış ve internete bağlı olmalısın.": "Um einer Gruppe beizutreten, musst du angemeldet und mit dem Internet verbunden sein.", "Bu kodla eşleşen aktif bir grup bulunamadı!": "Zu diesem Code wurde keine aktive Gruppe gefunden!", "Gruba katılınamadı: {0}": "Beitritt zur Gruppe nicht möglich: {0}", "✅ \"{0}\" grubuna katıldın": "✅ Du bist der Gruppe „{0}“ beigetreten", "Grup Yönetimi: {0}": "Gruppenverwaltung: {0}", "👑 Yönetici": "👑 Admin", "Üye": "Mitglied", "At": "Entfernen", "Üye çıkarılamadı.": "Mitglied konnte nicht entfernt werden.", "Aktif Oda: — (bir gruba katıl veya grup kur)": "Aktiver Raum: — (tritt einer Gruppe bei oder gründe eine)", "\"{0}\" grubundan ayrılmak istediğine emin misin?": "Bist du sicher, dass du die Gruppe „{0}“ verlassen willst?", "Yöneticisin: yönetim gruptaki diğer bir üyeye devredilecek ve sohbete haber düşecek.": "Du bist Admin: Die Leitung wird an ein anderes Gruppenmitglied übergeben und der Chat wird benachrichtigt.", "Grupta başka üye yok: grup silinecek.": "Es gibt kein weiteres Mitglied: Die Gruppe wird gelöscht.", "Tekrar katılmak için grup kodunu girmen gerekir.": "Um erneut beizutreten, musst du den Gruppencode eingeben.", "Gruptan ayrıldın": "Du hast die Gruppe verlassen", "Gruptan ayrılınamadı. Bağlantını kontrol edip tekrar dene.": "Die Gruppe konnte nicht verlassen werden. Prüfe deine Verbindung und versuche es erneut.", "\"{0}\" grubu TÜM üyeler için kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?": "Die Gruppe „{0}“ wird für ALLE Mitglieder endgültig gelöscht. Dies kann nicht rückgängig gemacht werden. Fortfahren?", "Grup silindi": "Gruppe gelöscht", "Grup silinemedi.": "Die Gruppe konnte nicht gelöscht werden.", "Önce bir gruba katıl veya grup kur.": "Tritt zuerst einer Gruppe bei oder gründe eine.", "Mesaj göndermek için giriş yapmış olmalısın.": "Zum Senden von Nachrichten musst du angemeldet sein.", "Mesaj gönderilemedi.": "Nachricht konnte nicht gesendet werden.", "TYT Türkçe": "TYT Türkisch", "Sözcükte Anlam": "Wortbedeutung", "Cümlede Anlam": "Satzbedeutung", "Paragraf": "Textabschnitt", "Ses Bilgisi": "Lautlehre", "Yazım Kuralları": "Rechtschreibregeln", "Noktalama İşaretleri": "Satzzeichen", "Sözcük Türleri (İsim, Sıfat, Zamir)": "Wortarten (Nomen, Adjektiv, Pronomen)", "Fiiller ve Fiilimsi": "Verben und Verbalformen", "Cümlenin Ögeleri": "Satzglieder", "Anlatım Bozuklukları": "Ausdrucksfehler", "TYT Matematik": "TYT Mathematik", "Temel Kavramlar": "Grundbegriffe", "Sayı Basamakları": "Stellenwerte", "Bölme ve Bölünebilme": "Teilung und Teilbarkeit", "EBOB - EKOK": "ggT - kgV", "Rasyonel Sayılar": "Rationale Zahlen", "Basit Eşitsizlikler": "Einfache Ungleichungen", "Mutlak Değer": "Betrag", "Üslü Sayılar": "Potenzen", "Köklü Sayılar": "Wurzeln", "Çarpanlara Ayırma": "Faktorisierung", "Oran - Orantı": "Verhältnis - Proportion", "Denklem Çözme": "Gleichungen lösen", "Problemler": "Textaufgaben", "Kümeler": "Mengen", "Fonksiyonlar": "Funktionen", "Permütasyon - Kombinasyon - Olasılık": "Permutation - Kombination - Wahrscheinlichkeit", "Veri ve İstatistik": "Daten und Statistik", "TYT Geometri": "TYT Geometrie", "Doğruda ve Üçgende Açılar": "Winkel an Geraden und Dreiecken", "Özel Üçgenler": "Besondere Dreiecke", "Çokgenler ve Dörtgenler": "Vielecke und Vierecke", "Çember ve Daire": "Kreis und Kreisfläche", "Analitik Geometri": "Analytische Geometrie", "Katı Cisimler": "Körper", "TYT Fizik": "TYT Physik", "Fizik Bilimine Giriş": "Einführung in die Physik", "Madde ve Özellikleri": "Materie und ihre Eigenschaften", "Hareket ve Kuvvet": "Bewegung und Kraft", "İş, Güç ve Enerji": "Arbeit, Leistung und Energie", "Isı ve Sıcaklık": "Wärme und Temperatur", "Elektrik Akımı": "Elektrischer Strom", "Manyetizma": "Magnetismus", "Basınç ve Kaldırma Kuvveti": "Druck und Auftriebskraft", "Dalgalar": "Wellen", "TYT Kimya": "TYT Chemie", "Kimya Bilimi": "Chemie als Wissenschaft", "Atom ve Periyodik Sistem": "Atom und Periodensystem", "Kimyasal Türler Arası Etkileşimler": "Wechselwirkungen zwischen chemischen Spezies", "Maddenin Halleri": "Aggregatzustände", "Kimyasal Hesaplamalar": "Chemische Berechnungen", "Karışımlar": "Gemische", "Asitler, Bazlar ve Tuzlar": "Säuren, Basen und Salze", "Kimya Her Yerde": "Chemie ist überall", "TYT Biyoloji": "TYT Biologie", "Canlıların Ortak Özellikleri": "Gemeinsame Merkmale der Lebewesen", "Canlıların Temel Bileşenleri": "Grundbausteine der Lebewesen", "Hücre ve Organeller": "Zelle und Organellen", "Madde Geçişleri": "Stofftransport", "Hücre Bölünmeleri": "Zellteilungen", "Kalıtım": "Vererbung", "Ekosistem Ekolojisi": "Ökosystem-Ökologie", "Canlıların Sınıflandırılması": "Klassifikation der Lebewesen", "TYT Tarih": "TYT Geschichte", "Tarih Bilimi": "Geschichtswissenschaft", "İlk ve Orta Çağlarda Türk Dünyası": "Die türkische Welt in Frühzeit und Mittelalter", "İslam Medeniyeti": "Islamische Zivilisation", "Osmanlı Devleti Kuruluş-Yükselme": "Osmanisches Reich: Gründung und Aufstieg", "Osmanlı Duraklama-Dağılma": "Osmanisches Reich: Stagnation und Zerfall", "Kurtuluş Savaşı": "Befreiungskrieg", "Atatürk İlke ve İnkılapları": "Atatürks Prinzipien und Reformen", "TYT Coğrafya": "TYT Geografie", "Doğa ve İnsan": "Natur und Mensch", "Dünya'nın Şekli ve Hareketleri": "Form und Bewegungen der Erde", "Harita Bilgisi": "Kartenkunde", "İklim Bilgisi": "Klimakunde", "İç ve Dış Kuvvetler": "Innere und äußere Kräfte", "Nüfus ve Yerleşme": "Bevölkerung und Siedlung", "Ekonomik Faaliyetler": "Wirtschaftliche Tätigkeiten", "Türkiye'nin Coğrafi Konumu": "Die geografische Lage der Türkei", "TYT Felsefe": "TYT Philosophie", "Felsefeye Giriş": "Einführung in die Philosophie", "Bilgi Felsefesi": "Erkenntnisphilosophie", "Varlık Felsefesi": "Ontologie", "Ahlak Felsefesi": "Ethik", "Siyaset Felsefesi": "Politische Philosophie", "Bilim Felsefesi": "Wissenschaftsphilosophie", "AYT Matematik": "AYT Mathematik", "Polinomlar": "Polynome", "İkinci Dereceden Denklemler": "Quadratische Gleichungen", "Karmaşık Sayılar": "Komplexe Zahlen", "Parabol": "Parabel", "Trigonometri": "Trigonometrie", "Logaritma": "Logarithmus", "Diziler": "Folgen", "Limit ve Süreklilik": "Grenzwert und Stetigkeit", "Türev": "Ableitung", "İntegral": "Integral", "Çember ve Analitik Geometri": "Kreis und analytische Geometrie", "Dönüşümler": "Transformationen", "AYT Fizik": "AYT Physik", "Vektörler": "Vektoren", "Bağıl Hareket": "Relativbewegung", "Newton'un Hareket Yasaları": "Newtons Bewegungsgesetze", "Atışlar": "Würfe", "İş, Güç, Enerji": "Arbeit, Leistung, Energie", "İtme ve Momentum": "Impuls und Momentum", "Tork ve Denge": "Drehmoment und Gleichgewicht", "Elektrik ve Manyetizma": "Elektrizität und Magnetismus", "Çembersel Hareket": "Kreisbewegung", "Basit Harmonik Hareket": "Einfache harmonische Bewegung", "Dalga Mekaniği": "Wellenmechanik", "Modern Fizik": "Moderne Physik", "AYT Kimya": "AYT Chemie", "Modern Atom Teorisi": "Modernes Atommodell", "Gazlar": "Gase", "Çözeltiler": "Lösungen", "Kimyasal Tepkimelerde Enerji": "Energie bei chemischen Reaktionen", "Kimyasal Tepkimelerde Hız": "Geschwindigkeit chemischer Reaktionen", "Kimyasal Denge": "Chemisches Gleichgewicht", "Asit-Baz Dengesi": "Säure-Base-Gleichgewicht", "Elektrokimya": "Elektrochemie", "Organik Kimya": "Organische Chemie", "AYT Biyoloji": "AYT Biologie", "Sinir Sistemi": "Nervensystem", "Endokrin Sistem": "Endokrines System", "Duyu Organları": "Sinnesorgane", "Destek ve Hareket": "Stütz- und Bewegungsapparat", "Sindirim ve Dolaşım": "Verdauung und Kreislauf", "Solunum ve Boşaltım": "Atmung und Ausscheidung", "Üreme ve Gelişim": "Fortpflanzung und Entwicklung", "Kalıtımın Genel İlkeleri": "Allgemeine Prinzipien der Vererbung", "Biyoteknoloji": "Biotechnologie", "Fotosentez ve Kemosentez": "Photosynthese und Chemosynthese", "Hücresel Solunum": "Zellatmung", "Bitki Biyolojisi": "Pflanzenbiologie", "AYT Edebiyat": "AYT Literatur", "Şiir Bilgisi": "Poetry Knowledge", "Edebi Sanatlar": "Literary Arts", "İslamiyet Öncesi ve Geçiş Dönemi": "Pre-Islamic and Transition Period", "Halk Edebiyatı": "Folk Literature", "Divan Edebiyatı": "Divan Literature", "Tanzimat Edebiyatı": "Tanzimat Literature", "Servet-i Fünun ve Fecr-i Ati": "Servet-i Fünun and Fecr-i Ati", "Milli Edebiyat": "National Literature", "Cumhuriyet Dönemi Şiir": "Republic-Era Poetry", "Cumhuriyet Dönemi Roman-Hikâye": "Republic-Era Novel-Story", "Türkçe": "Türkçe", "Fiilimsiler": "Verbals", "Cümle Türleri": "Sentence Types", "Söz Sanatları": "Figures of Speech", "Metin Türleri": "Text Types", "Matematik": "Mathematics", "Çarpanlar ve Katlar": "Factors and Multiples", "Üslü İfadeler": "Exponential Expressions", "Kareköklü İfadeler": "Square Root Expressions", "Veri Analizi": "Data Analysis", "Basit Olayların Olma Olasılığı": "Probability of Simple Events", "Cebirsel İfadeler ve Özdeşlikler": "Algebraic Expressions and Identities", "Doğrusal Denklemler": "Linear Equations", "Eşitsizlikler": "Inequalities", "Üçgenler": "Triangles", "Eşlik ve Benzerlik": "Congruence and Similarity", "Dönüşüm Geometrisi": "Transformation Geometry", "Geometrik Cisimler": "Geometric Solids", "Fen Bilimleri": "Science", "Mevsimler ve İklim": "Seasons and Climate", "DNA ve Genetik Kod": "DNA and Genetic Code", "Basınç": "Pressure", "Madde ve Endüstri": "Matter and Industry", "Basit Makineler": "Simple Machines", "Enerji Dönüşümleri ve Çevre": "Energy Transformations and Environment", "Elektrik Yükleri ve Elektrik Enerjisi": "Electric Charges and Electrical Energy", "T.C. İnkılap Tarihi": "Revolution History of the Republic of Türkiye", "Bir Kahraman Doğuyor": "A Hero Is Born", "Milli Uyanış": "National Awakening", "Milli Bir Destan": "A National Epic", "Atatürkçülük ve Çağdaşlaşan Türkiye": "Atatürkism and Modernizing Türkiye", "Demokratikleşme Çabaları": "Efforts Toward Democratization", "Atatürk Dönemi Dış Politika": "Foreign Policy in the Atatürk Era", "Din Kültürü": "Religious Culture", "Kader İnancı": "Belief in Destiny", "Zekât ve Sadaka": "Zakat and Charity", "Din ve Hayat": "Religion and Life", "Hz. Muhammed'in Örnekliği": "The Exemplary Life of Prophet Muhammad", "Kur'an-ı Kerim ve Yorumu": "The Holy Quran and Its Interpretation", "İngilizce": "English", "Dil Bilgisi (Ses, Yapı, Sözcük Türleri)": "Grammar (Phonetics, Structure, Parts of Speech)", "Cümle Bilgisi": "Sentence Structure", "Yazım ve Noktalama": "Spelling and Punctuation", "Anlatım Bozukluğu": "Expression Errors", "Sözel Mantık": "Verbal Logic", "Sayılar": "Numbers", "Denklemler": "Equations", "Yüzde, Kâr-Zarar, Faiz": "Percentages, Profit-Loss, Interest", "Sayı ve Kesir Problemleri": "Number and Fraction Problems", "Hız - İşçi - Havuz Problemleri": "Speed - Work - Pool Problems", "Permütasyon - Olasılık": "Permutation - Probability", "Geometri": "Geometry", "Sayısal Mantık": "Numerical Logic", "Tarih": "History", "İslamiyet Öncesi Türk Tarihi": "Pre-Islamic Turkish History", "İlk Türk-İslam Devletleri": "First Turkish-Islamic States", "Osmanlı Kuruluş ve Yükselme": "Ottoman Foundation and Rise", "Osmanlı Gerileme ve Dağılma": "Ottoman Decline and Dissolution", "Çağdaş Türk ve Dünya Tarihi": "Contemporary Turkish and World History", "Coğrafya": "Geography", "Yer Şekilleri": "Landforms", "İklim ve Bitki Örtüsü": "Climate and Vegetation", "Tarım, Hayvancılık, Madencilik": "Agriculture, Livestock, Mining", "Ulaşım ve Turizm": "Transportation and Tourism", "Bölgeler Coğrafyası": "Regional Geography", "Vatandaşlık": "Civics", "Hukukun Temel Kavramları": "Basic Concepts of Law", "Anayasa Hukuku": "Constitutional Law", "1982 Anayasası Temel İlkeleri": "Basic Principles of the 1982 Constitution", "Yasama": "Legislation", "Yürütme": "Executive", "Yargı": "Judiciary", "İdare Hukuku": "Administrative Law", "Temel Hak ve Hürriyetler": "Fundamental Rights and Freedoms", "Güncel Olaylar": "Current Events", "Fizik": "Physics", "Kimya": "Chemistry", "Biyoloji": "Biology", "Çalışıldı": "Studied", "Özet Çıkarıldı": "Summary Made", "Test Çözüldü": "Test Taken", "Tekrar Edildi": "Reviewed", "Vize": "Midterm", "Bütünleme": "Make-up Exam", "Sosyal": "Social", "Fen": "Science", "Dikkat / Okuma Hatası": "Attention / Reading Error", "Bilgi Eksikliği": "Lack of Knowledge", "Soru Tarzını Anlamadım": "Didn't Understand the Question Style", "Süre Yetmedi": "Ran Out of Time", "Genel": "General", "{0} genel ilerleme: %{1} ({2}/{3} adım)": "{0} overall progress: %{1} ({2}/{3} steps)", "Bu ders için henüz konu yok; aşağıdan kendi konunu ekleyebilirsin.": "There are no topics for this subject yet; you can add your own below.", "Konuyu sil": "Delete topic", "Konu adı yaz": "Enter topic name", "Önce bir ders seç": "First select a subject", "Bu konu zaten var": "This topic already exists", "Ders eklendi: {0}": "Subject added: {0}", "Henüz sınav eklenmedi.": "No exams added yet.", "Sınav ekle": "Add exam", "gün": "days", "Eklenmiş sınav yok.": "No exams added.", "· {0} gün kaldı": "· {0} days left", "· geçti": "· passed", "Sınav adı ve tarih gerekli": "Exam name and date are required", "Sınav eklendi": "Exam added", "Ders adı": "Subject name", "Satırı sil": "Delete row", "En az bir derse D/Y/B gir": "Enter C/W/B for at least one subject", "Deneme kaydedildi · {0} net": "Mock exam saved · {0} net", "Toplam Net": "Total Net", "Grafik için en az bir deneme kaydet.": "Save at least one mock exam for the chart.", "Grafik kütüphanesi yüklenemedi; basit çizim gösteriliyor.": "Chart library could not be loaded; showing a simple chart.", "Kayıtlı deneme yok. (D = doğru, Y = yanlış, B = boş)": "No saved mock exams. (C = correct, W = wrong, B = blank)", "Hata nedeni": "Cause of mistake", "Neden yanlış yaptım?": "Why did I get it wrong?", "Yanlış defterindeki sorulara \"Neden yanlış yaptım?\" etiketi ekle; dağılım burada görünür.": "Add the \"Why did I get it wrong?\" label to questions in the wrong answers notebook; the distribution appears here.", "Yanlış defterin boş.": "Your wrong answers notebook is empty.", "Hata nedenleri pasta grafiği": "Mistake causes pie chart", "Soruyu iki kez oku, anahtar kelimeleri (değildir, yalnız, en az) işaretle.": "Read the question twice and highlight keywords (is not, only, at least).", "Konu özetini tekrar et ve o konudan yeni test çöz.": "Review the topic summary and take a new test on that topic.", "Aynı tarzdan örnek soru çöz; çözümlü soruları incele.": "Solve sample questions of the same style; study the solved questions.", "Süre tutarak mini denemeler çöz; zor soruyu atlamayı alıştır.": "Take timed mini mock exams; practice skipping hard questions.", "En sık neden: {0}. {1}{2}": "Most common cause: {0}. {1}{2}", "({0} soru henüz etiketlenmedi.)": "({0} questions not labeled yet.)", "Bugün tekrar edilecek soru yok 🎉{0}": "No questions to review today 🎉{0}", "Sıradaki tekrar: {0}.": "Next review: {0}.", "Yanlış yaptığın sorular otomatik olarak 1 - 3 - 7 - 14 - 30 gün sonra buraya düşer.": "Questions you get wrong automatically show up here after 1 - 3 - 7 - 14 - 30 days.", "{0} soru bugün tekrar zamanı": "{0} questions are due for review today", "▶ Tekrara Başla": "▶ Start Review", "🔊 Sesli": "🔊 Audio", "Doğru cevap: {0}. {1}": "Correct answer: {0}. {1}", "Başlıksız": "Untitled", "📚 Tüm notlarım": "📚 All my notes", "Notlarında eşleşen bir bölüm bulamadım. PDF/görsel dosyaların içeriği aranamaz; o dosyayı kaynak olarak seçip \"Sor\" de.": "I couldn't find a matching section in your notes. The contents of PDF/image files can't be searched; select that file as the source and tap \"Ask\".", "Ekteki dosya da bu notun parçasıdır.": "The attached file is also part of this note.", "Öğrenci:": "Student:", "Asistan:": "Assistant:", "(eşleşen parça bulunamadı)": "(no matching passage found)", "ÖNCEKİ KONUŞMA: {0}": "PREVIOUS CONVERSATION: {0}", "Notların taranıyor…": "Scanning your notes…", "Bir hata oluştu: {0}": "An error occurred: {0}", "Notların üzerinde arama yapabilir ya da soru sorabilirsin. \"Ara\" eşleşen bölümleri gösterir, \"Sor\" yapay zekadan notlarına dayalı cevap ister.": "You can search your notes or ask a question. \"Search\" shows matching sections; \"Ask\" requests an answer from AI based on your notes.", "Sesli oynatma bitti": "Playback finished", "Cevap": "Answer", "Sesli oynatma kontrolü": "Audio playback controls", "Duraklat / Devam": "Pause / Resume", "Tarayıcın sesli okumayı desteklemiyor": "Your browser doesn't support text-to-speech", "Okunacak içerik yok": "No content to read", "Notlarım": "My Notes", "Bu haftaki çalışma süren, çözdüğün sorular, pomodorolar ve hata nedenlerin yapay zekaya gönderilip sana özel bir rapor hazırlanır.": "Your study time this week, questions solved, pomodoros and mistake causes are sent to AI to prepare a personalized report for you.", "🔄 Raporu Yenile": "🔄 Refresh Report", "✨ Haftalık Raporumu Hazırla": "✨ Generate My Weekly Report", "Haftalık verilerin analiz ediliyor…": "Analyzing your weekly data…", "Tekrar dene": "Try again", "Rapor hazırlanamadı": "Report could not be generated", "Sayfa": "Page", "Rozet": "Badge", "Eylem": "Action", "Tema": "Theme", "quiz test soru stüdyo": "quiz test question studio", "istatistik ilerleme yanlış defteri": "statistics progress wrong answers notebook", "müfredat konu takip deneme net geri sayım": "curriculum topic tracker mock exam net countdown", "Pomodoro başlat / durdur": "Start / stop Pomodoro", "odak zamanlayıcı": "focus timer", "Günün Tekrarı'nı başlat": "Start Today's Review", "tekrar aralıklı leitner yanlış": "review spaced leitner wrong", "Bugün tekrar edilecek soru yok 🎉": "No questions to review today 🎉", "Notlarla Sohbet & Akıllı Arama": "Chat with Notes & Smart Search", "Tüm notları sesli dinle": "Listen to all notes aloud", "Sesli oynatmayı durdur": "Stop audio playback", "Hedeflerimi aç": "Open my goals", "hedef günlük haftalık sınav tarihi": "goal daily weekly exam date", "Arkadaşlar & Davet": "Friends & Invite", "arkadaş grup davet": "friends group invite", "Profil ayarları": "Profile settings", "ayarlar profil api anahtarı": "settings profile api key", "Gündüz teması": "Day theme", "aydınlık açık light": "bright light", "Gece teması": "Night theme", "karanlık koyu dark": "dark night", "AMOLED saf siyah tema": "AMOLED pure black theme", "Otomatik tema (sistemle aynı)": "Auto theme (same as system)", "Not: {0}": "Note: {0}", "Dinle: {0}": "Listen: {0}", "Kazanıldı": "Earned", "“{0}” için sonuç bulunamadı.": "No results found for “{0}”.", "{0} sonuç": "{0} results", "{0} dk": "{0} min", "{0} sa": "{0} h", "{0} soru": "{0} questions", "sa": "h", "soru": "questions", "kart": "cards", "not": "notes", "adet": "pcs", "Dil": "Language", "Konuşma sesi": "Voice", "Konuşma hızı": "Speech speed", "Otomatik (önerilen)": "Automatic (recommended)", "Bu dilde yüklü ses bulunamadı; cihaz varsayılan sesi kullanılacak.": "No installed voice for this language; the device default voice will be used.", "Yavaş": "Slow", "Normal": "Normal", "Hızlı": "Fast", "English": "English", "Sesli dinleme": "Spoken listening", "Ana Sayfa": "Home", "Ana": "Home", "🤖 Yapay Zeka Asistanı": "🤖 AI Assistant", "Yapay Zeka Asistanı": "AI Assistant", "Notların, yanlışların ve sınavların hakkında soru sor; çalışma planı, özet ve test iste.": "Ask about your notes, mistakes and exams; request study plans, summaries and quizzes.", "💬 Asistanı aç": "💬 Open assistant", "Yapay zeka asistanını aç": "Open AI assistant", "Sohbeti temizle": "Clear chat", "Mesaj": "Message", "Bir şey sor…": "Ask something…", "Bugün için çalışma planı öner": "Suggest a study plan for today", "Yanlışlarımı analiz et": "Analyze my mistakes", "Notlarımı özetle": "Summarize my notes", "Beni 5 soruyla test et": "Quiz me with 5 questions", "Merhaba! Ben ders asistanınım. Notların, yanlış defterin ve sınav takvimin hakkında soru sorabilirsin.": "Hi! I'm your study assistant. Ask me about your notes, your mistakes notebook and your exam calendar."};
+        var lang = 'tr'; try { lang = localStorage.getItem('appLang') === 'en' ? 'en' : 'tr'; } catch (e) {}
+        var pats = [], cache = {};
+        Object.keys(EN).forEach(function (k) {
+            if (/\{\d+\}/.test(k)) {
+                var order = [], src = k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d+)\}/g, function (m, n) { order.push(+n); return '(.+?)'; });
+                try { pats.push({ re: new RegExp('^' + src + '$'), order: order, to: EN[k], len: k.length }); } catch (e) {}
+            }
+        });
+        pats.sort(function (a, b) { return b.len - a.len; });
+        function tr(s) {
+            if (lang !== 'en' || !s) return s;
+            var m = s.match(/^(\s*)([\s\S]*?)(\s*)$/); var core = m[2]; if (!core) return s;
+            if (cache[core] !== undefined) return m[1] + cache[core] + m[3];
+            var out = core;
+            if (Object.prototype.hasOwnProperty.call(EN, core)) out = EN[core];
+            else for (var i = 0; i < pats.length; i++) {
+                var r = core.match(pats[i].re); if (!r) continue;
+                var vals = {}; pats[i].order.forEach(function (n, j) { vals[n] = r[j + 1]; });
+                out = pats[i].to.replace(/\{(\d+)\}/g, function (x, n) { var v = vals[n]; return v === undefined ? x : (Object.prototype.hasOwnProperty.call(EN, v) ? EN[v] : v); });
+                break;
+            }
+            if (out === core && /\d/.test(core)) out = core.replace(/(\d+) gün kaldı/g, '$1 days left').replace(/(\d+) gün/g, '$1 days').replace(/(\d+) dk\b/g, '$1 min').replace(/(\d+) sa\b/g, '$1 h').replace(/\bgeçti\b/g, 'passed');
+            if (Object.keys(cache).length < 5000) cache[core] = out;
+            return m[1] + out + m[3];
+        }
+        var textMap = new WeakMap(), attrMap = new WeakMap(), busy = false;
+        var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+        var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, CODE: 1 };
+        function doText(n) {
+            var par = n.parentNode; if (!par || SKIP[par.nodeName] || (par.closest && par.closest('[data-notrans]'))) return;
+            var st = textMap.get(n);
+            if (st && n.data !== st.out) st = null;               // içerik dışarıdan değişti → yeni orijinal
+            var orig = st ? st.orig : n.data;
+            var out = lang === 'en' ? tr(orig) : orig;
+            if (out !== n.data) { n.data = out; }
+            if (lang === 'en' && out !== orig) textMap.set(n, { orig: orig, out: out }); else textMap.delete(n);
+        }
+        function doAttrs(el) {
+            if (!el.getAttribute) return;
+            var st = attrMap.get(el) || {};
+            ATTRS.forEach(function (a) {
+                if (!el.hasAttribute(a)) { delete st[a]; return; }
+                var cur = el.getAttribute(a), rec = st[a];
+                var orig = rec && rec.out === cur ? rec.orig : cur;
+                var out = lang === 'en' ? tr(orig) : orig;
+                if (out !== cur) el.setAttribute(a, out);
+                if (lang === 'en' && out !== orig) st[a] = { orig: orig, out: out }; else delete st[a];
+            });
+            attrMap.set(el, st);
+        }
+        function walk(root) {
+            if (!root) return;
+            if (root.nodeType === 3) { doText(root); return; }
+            if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+            if (root.nodeType === 1) { if (SKIP[root.nodeName]) return; doAttrs(root); }
+            var c = root.firstChild;
+            while (c) { if (c.nodeType === 3) doText(c); else if (c.nodeType === 1) walk(c); c = c.nextSibling; }
+        }
+        function apply() { busy = true; try { walk(document.body); document.documentElement.lang = lang; document.title = lang === 'en' ? 'Super Student' : 'SüperÖğrenci'; } finally { busy = false; } }
+        var mo = null;
+        function observe() {
+            if (mo || !window.MutationObserver) return;
+            mo = new MutationObserver(function (list) {
+                if (busy) return; busy = true;
+                try { list.forEach(function (m) {
+                    if (m.type === 'characterData') doText(m.target);
+                    else if (m.type === 'attributes') doAttrs(m.target);
+                    else m.addedNodes.forEach(function (n) { walk(n); });
+                }); } finally { busy = false; }
+            });
+            mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+        }
+        var nAlert = window.alert.bind(window), nConfirm = window.confirm.bind(window), nPrompt = window.prompt.bind(window);
+        window.alert = function (m) { return nAlert(tr(String(m))); };
+        window.confirm = function (m) { return nConfirm(tr(String(m))); };
+        window.prompt = function (m, d) { return nPrompt(tr(String(m)), d); };
+        function setLang(l) {
+            lang = l === 'en' ? 'en' : 'tr'; try { localStorage.setItem('appLang', lang); } catch (e) {}
+            apply(); syncBtn(); document.dispatchEvent(new CustomEvent('applangchange', { detail: lang }));
+            if (window.__i18nReload !== false) setTimeout(function () { location.reload(); }, 150);
+        }
+        function syncBtn() {
+            var b = document.getElementById('langBtn'); if (b) { b.textContent = '🌐 ' + (lang === 'en' ? 'English' : 'Türkçe') + ' ▾'; b.setAttribute('aria-expanded', menuOpen ? 'true' : 'false'); }
+            var items = document.querySelectorAll('#langMenu [data-lang]');
+            for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-checked', items[i].dataset.lang === lang ? 'true' : 'false');
+        }
+        var menuOpen = false;
+        function toggleMenu(f) { menuOpen = typeof f === 'boolean' ? f : !menuOpen; var m = document.getElementById('langMenu'); if (m) m.style.display = menuOpen ? 'flex' : 'none'; syncBtn(); }
+        window.I18N = { t: tr, setLang: setLang, get lang() { return lang; }, get loc() { return lang === 'en' ? 'en-US' : 'tr-TR'; }, get speechLang() { return lang === 'en' ? 'en-US' : 'tr-TR'; }, apply: apply };
+        document.addEventListener('DOMContentLoaded', function () {
+            var b = document.getElementById('langBtn'), m = document.getElementById('langMenu');
+            if (b) b.addEventListener('click', function (e) { e.stopPropagation(); toggleMenu(); });
+            if (m) m.addEventListener('click', function (e) { var t = e.target.closest('[data-lang]'); if (t) { setLang(t.dataset.lang); toggleMenu(false); } });
+            document.addEventListener('click', function (e) { if (menuOpen && !e.target.closest('#langMenu,#langBtn')) toggleMenu(false); });
+            syncBtn(); apply(); observe();
+            setTimeout(apply, 400);
+        });
+    })();
+    </script>
+    <script>
         const APP_VERSION = "v1.2";
         document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".app-ver").forEach(e => { e.textContent = APP_VERSION; }));
         // Telefonda konsol olmadığı için beklenmeyen hataları ekranda göster
@@ -1944,6 +2118,13 @@
             return !!(c && c.content && c.content.parts && c.content.parts[0] && c.content.parts[0].text);
         }
         // Google'a istek atar. Yoğunluk/geçici hatalarda otomatik yeniden dener, gerekirse yedek modele geçer.
+        function withLang(rb) {
+            if (!window.I18N || I18N.lang !== 'en') return rb;
+            const c = JSON.parse(JSON.stringify(rb)); const note = 'Write ALL natural-language output (explanations, questions, answers, summaries) in English, regardless of the language of the input or of earlier instructions. Keep JSON keys and format exactly as requested.';
+            const si = c.systemInstruction || c.system_instruction;
+            if (si && si.parts) si.parts.push({ text: note }); else c.systemInstruction = { parts: [{ text: note }] };
+            delete c.system_instruction; return c;
+        }
         async function callGemini(reqBody, apiKey, onStatus) {
             const models = [GEMINI_MODEL, ...GEMINI_FALLBACK_MODELS];
             const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -1955,7 +2136,7 @@
                         resp = await fetch(geminiUrl(models[mi]), {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-                            body: JSON.stringify(reqBody)
+                            body: JSON.stringify(withLang(reqBody))
                         });
                         data = await resp.json();
                     } catch (e) {
@@ -2036,7 +2217,13 @@
                 const targetView = document.getElementById(viewId);
                 if (targetView) targetView.classList.add('active');
 
-                if (viewId === 'notesView') {
+                if (viewId === 'homeView') {
+                    const dtBtn = document.getElementById('tabBtnHome');
+                    const mbBtn = document.getElementById('mTabBtnHome');
+                    if (dtBtn) dtBtn.classList.add('active');
+                    if (mbBtn) mbBtn.classList.add('active');
+                    renderDashboard();
+                } else if (viewId === 'notesView') {
                     const dtBtn = document.getElementById('tabBtnNotes');
                     const mbBtn = document.getElementById('mTabBtnNotes');
                     if (dtBtn) dtBtn.classList.add('active');
@@ -2106,7 +2293,7 @@
             function updateHello() {
                 const n = document.getElementById('helloName'), d = document.getElementById('helloDate'), hn = document.getElementById('headerUserName');
                 if (n && hn) n.textContent = (hn.textContent || 'öğrenci').trim() || 'öğrenci';
-                if (d) { try { d.textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {} }
+                if (d) { try { d.textContent = new Date().toLocaleDateString(((window.I18N&&I18N.loc)||'tr-TR'), { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {} }
             }
             updateHello(); setInterval(updateHello, 4000);
 
@@ -2745,7 +2932,7 @@
                             ul.appendChild(li);
                         };
                         testHistory.slice(0, 15).forEach(r => {
-                            let dt = ''; try { dt = new Date(r.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }); } catch (e) {}
+                            let dt = ''; try { dt = new Date(r.date).toLocaleDateString(((window.I18N&&I18N.loc)||'tr-TR'), { day: 'numeric', month: 'short' }); } catch (e) {}
                             addRow(r.id, r.title, r.kind === 'kart' ? (dt + ' · Flash kart · ' + r.total + ' kart') : dt + ' · ' + (r.kind === 'tekrar' ? 'Defter tekrarı' : r.kind === 'test' ? (r.exam ? 'Deneme' : 'Test') : 'Bilgi') + ' · ✓ ' + r.d + '  ✕ ' + r.y + '  ○ ' + r.b + (r.kind === 'test' && r.net != null ? ' · Net ' + r.net : ''), r.kind === 'kart' ? null : r.pct, wrongOf(r.id).length);
                         });
                         if (orphans.length) addRow('orphan', 'Diğer yanlışlar', 'Bir teste bağlanamayan eski kayıtlar', null, orphans.length);
@@ -4225,7 +4412,7 @@
                     disarmEndTimer();
                     targetEndTime = null;
                     localStorage.removeItem('studentPomoTargetEndTime');
-                    try { stopAmbient(); deskPublish('idle'); } catch (e) {}
+                    try { deskPublish('idle'); } catch (e) {}
                     if(pomoStartBtn) pomoStartBtn.textContent = 'Başlat';
                     if(pomoMinutesInput) pomoMinutesInput.disabled = false;
                     if(pomoTimerDisplay) pomoTimerDisplay.textContent = '00:00';
@@ -4289,7 +4476,7 @@
                         disarmEndTimer();
                         targetEndTime = null;
                         localStorage.removeItem('studentPomoTargetEndTime'); try { localStorage.removeItem('studentPomoRunSubject'); } catch (e) {}
-                        try { stopAmbient(); deskPublish('idle'); } catch (e) {}
+                        try { deskPublish('idle'); } catch (e) {}
                         pomoStartBtn.textContent = 'Başlat';
                         pomoMinutesInput.disabled = false;
                         updatePomoDisplayFromTarget();
@@ -4305,7 +4492,7 @@
                         pomoMinutesInput.disabled = true;
                         pomoInterval = setInterval(updatePomoDisplayFromTarget, 1000);
                         armEndTimer(targetEndTime, updatePomoDisplayFromTarget);
-                        try { ambientOnFocusStart(); deskPublish('focus'); } catch (e) {}
+                        try { deskPublish('focus'); } catch (e) {}
                         focusReset();
                         openFocus();
                     }
@@ -4720,7 +4907,7 @@
                 }
                 if (editingKey !== null) endEditNote();           // düzenlenen not bulunamadı (başka cihazda silinmiş): yeni not olarak devam
                 const now = new Date();
-                const dateStr = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
+                const dateStr = now.toLocaleDateString(((window.I18N&&I18N.loc)||'tr-TR')) + ' ' + now.toLocaleTimeString(((window.I18N&&I18N.loc)||'tr-TR'), {hour: '2-digit', minute:'2-digit'});
 
                 const newNote = {
                     title: titleVal || (currentFilePayload.name ? currentFilePayload.name : 'Başlıksız Not'),
@@ -5530,7 +5717,7 @@ KURALLAR:
                 press($('railFriends'), () => $('openFriendsModalBtn').click());
                 press($('railSearch'), () => window.openCmdk && window.openCmdk());
                 press($('openCmdkBtn'), () => window.openCmdk && window.openCmdk());
-                ['tabBtnNotes', 'tabBtnStudio', 'tabBtnSchedule', 'tabBtnProgress', 'tabBtnCurr'].forEach(id => { const el = $(id); if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }); });
+                ['tabBtnHome', 'tabBtnNotes', 'tabBtnStudio', 'tabBtnSchedule', 'tabBtnProgress', 'tabBtnCurr'].forEach(id => { const el = $(id); if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }); });
                 const dm = $('dangerModal');
                 $('openDangerBtn').addEventListener('click', () => { const dab = $('deleteAccountBtn'); if (dab) dab.style.display = (window.auth && window.auth.currentUser) ? '' : 'none'; dm.style.display = 'flex'; });
                 $('closeDangerBtn').addEventListener('click', () => { dm.style.display = 'none'; });
@@ -5773,20 +5960,32 @@ KURALLAR:
                     if (!gName || /^\.+$/.test(gName)) { alert('Lütfen geçerli bir grup adı girin!'); return; }
                     if (!cloudReady()) { alert('Grup kurmak için giriş yapmış ve internete bağlı olmalısın.'); return; }
                     if (groups.filter(isMyGroup).some(g => String(g.name).toLowerCase() === gName.toLowerCase())) { alert('Bu isimde bir grubun zaten var. Başka bir ad deneyin.'); return; }
-                    try {
-                        let code = '', ok = false;
-                        for (let i = 0; i < 6 && !ok; i++) {                    // benzersiz 6 haneli kod bul
-                            code = Math.floor(100000 + Math.random() * 900000).toString();
-                            const ex = await fb().getDoc(fb().doc(window.db, 'gruplar', code));
-                            ok = !ex.exists();
+                    // Hızlı (iyimser) kurulum: grup anında listede görünür, sunucuya yazma arka planda sürer
+                    const me = userProfile.id, uid = userProfile.uid;
+                    const newCode = () => Math.floor(100000 + Math.random() * 900000).toString();
+                    let code = newCode();
+                    while (groups.some(g => g.code === code)) code = newCode();
+                    const local = { code, name: gName, adminId: me, adminUid: uid, members: [me], memberUids: [uid], uids: { [me]: uid }, names: { [me]: userProfile.name } };
+                    groups.push(local); groupInput.value = '';
+                    window.switchRoom(code);
+                    try { if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {}); } catch (e) {}
+                    showToast('✅ Grup kuruldu · Kod: ' + code + ' (kopyalandı)');
+                    (async () => {
+                        let lastErr = null;
+                        for (let attempt = 0; attempt < 4; attempt++) {
+                            try {
+                                await fb().setDoc(fb().doc(window.db, 'gruplar', code), Object.assign({}, local, { code, createdAt: fb().serverTimestamp() }));
+                                return;
+                            } catch (e) {
+                                lastErr = e;
+                                if (!(e && e.code === 'permission-denied')) break;      // kod çakışması da bu hatayı verir: yeni kodla yeniden dene
+                                const old = code; code = newCode(); local.code = code;
+                                groups.forEach(g => { if (g.code === old) g.code = code; }); if (currentRoom === old) currentRoom = code; renderGroups();
+                            }
                         }
-                        if (!ok) { alert('Kod üretilemedi, tekrar deneyin.'); return; }
-                        const me = userProfile.id, uid = userProfile.uid;
-                        await fb().setDoc(fb().doc(window.db, 'gruplar', code), { code, name: gName, adminId: me, adminUid: uid, members: [me], memberUids: [uid], uids: { [me]: uid }, names: { [me]: userProfile.name }, createdAt: fb().serverTimestamp() });
-                        groupInput.value = '';
-                        currentRoom = code;
-                        alert('Grup başarıyla kuruldu!\n6 Haneli Katılım Kodunuz: ' + code);
-                    } catch (e) { alert('Grup kurulamadı: ' + (e && e.code === 'permission-denied' ? 'izin yok (Firestore kuralları).' : 'bağlantı hatası.')); }
+                        groups = groups.filter(g => g !== local); if (currentRoom === local.code) { currentRoom = ''; ensureRoom(); } renderGroups();
+                        alert('Grup kurulamadı: ' + (lastErr && lastErr.code === 'permission-denied' ? 'izin yok (Firestore kuralları).' : 'bağlantı hatası.'));
+                    })();
                 });
             }
 
@@ -5801,11 +6000,14 @@ KURALLAR:
                         if (!snap.exists()) { alert('Bu kodla eşleşen aktif bir grup bulunamadı!'); return; }
                         const g = snap.data(), me = userProfile.id, uid = userProfile.uid;
                         if (!(g.memberUids || []).includes(uid)) {
-                            await fb().setDoc(ref, { members: fb().arrayUnion(me), memberUids: fb().arrayUnion(uid), uids: { [me]: uid }, names: { [me]: userProfile.name } }, { merge: true });
+                            const lg = Object.assign({}, g, { members: (g.members || []).concat(me), memberUids: (g.memberUids || []).concat(uid), uids: Object.assign({}, g.uids, { [me]: uid }), names: Object.assign({}, g.names, { [me]: userProfile.name }) });
+                            groups = groups.filter(x => x.code !== code).concat(lg);
+                            fb().setDoc(ref, { members: fb().arrayUnion(me), memberUids: fb().arrayUnion(uid), uids: { [me]: uid }, names: { [me]: userProfile.name } }, { merge: true })
+                                .catch((e) => { groups = groups.filter(x => x.code !== code); if (currentRoom === code) { currentRoom = ''; ensureRoom(); } renderGroups(); alert('Gruba katılınamadı: ' + (e && e.code === 'permission-denied' ? 'izin yok.' : 'bağlantı hatası.')); });
                         }
-                        currentRoom = code;
                         joinGroupInput.value = '';
-                        alert('"' + g.name + '" grubuna başarıyla katıldınız!');
+                        window.switchRoom(code);
+                        showToast('✅ "' + g.name + '" grubuna katıldın');
                     } catch (e) { alert('Gruba katılınamadı: ' + (e && e.code === 'permission-denied' ? 'izin yok.' : 'bağlantı hatası.')); }
                 });
             }
@@ -5983,7 +6185,7 @@ KURALLAR:
             };
             const REASONS = [['dikkat', 'Dikkat / Okuma Hatası', '#E8A33D'], ['bilgi', 'Bilgi Eksikliği', '#5B7CFA'], ['tarz', 'Soru Tarzını Anlamadım', '#B06AE0'], ['sure', 'Süre Yetmedi', '#E5636E']];
             const charts = {};
-            const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return String(iso || ''); } };
+            const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(((window.I18N&&I18N.loc)||'tr-TR'), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return String(iso || ''); } };
             const cssVar = (n, fb) => (getComputedStyle(document.documentElement).getPropertyValue(n) || '').trim() || fb;
             function killChart(id) { if (charts[id]) { try { charts[id].destroy(); } catch (e) {} delete charts[id]; } }
 
@@ -6089,7 +6291,7 @@ KURALLAR:
                 all.forEach(a => {
                     const li = mk('div', 'cur-li'); const left = mk('div'); left.appendChild(mk('b', null, a.name));
                     const dleft = Math.ceil((a.t - Date.now()) / 86400000);
-                    left.appendChild(mk('small', null, new Date(a.t).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) + (dleft >= 0 ? ' · ' + dleft + ' gün kaldı' : ' · geçti')));
+                    left.appendChild(mk('small', null, new Date(a.t).toLocaleString(((window.I18N&&I18N.loc)||'tr-TR'), { dateStyle: 'medium', timeStyle: 'short' }) + (dleft >= 0 ? ' · ' + dleft + ' gün kaldı' : ' · geçti')));
                     li.appendChild(left);
                     if (a.id !== '__goal') { const del = mk('button', 'delete-btn', 'Sil'); del.type = 'button'; del.addEventListener('click', () => { exams = exams.filter(e => e.id !== a.id); saveLocal('studentExams', exams); syncDataToCloud(); renderExamSection(); renderCountdown(); }); li.appendChild(del); }
                     else li.appendChild(mk('small', null, '(Hedeflerim)'));
@@ -6362,63 +6564,6 @@ KURALLAR:
               if (g('ncInput')) g('ncInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ncAsk(); } });
               if (g('ncClearBtn')) g('ncClearBtn').addEventListener('click', () => { g('ncLog').textContent = ''; ncHistory.length = 0; }); }
 
-            // ---------------- Arka plan sesleri (Web Audio: yağmur / kütüphane / lo-fi) ----------------
-            let amb = null;
-            function noiseBuf(ctx, brown) {
-                const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0); let last = 0;
-                for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
-                return b;
-            }
-            function stopAmbient() {
-                if (!amb) return; const a = amb; amb = null;
-                a.timers.forEach(t => { clearTimeout(t); clearInterval(t); });
-                try { a.master.gain.cancelScheduledValues(0); a.master.gain.setTargetAtTime(0, a.ctx.currentTime, 0.12); } catch (e) {}
-                setTimeout(() => { a.srcs.forEach(s => { try { s.stop(); } catch (e) {} }); try { a.master.disconnect(); } catch (e) {} }, 450);
-            }
-            function startAmbient(kind) {
-                stopAmbient(); if (!kind || kind === 'off') return;
-                const ctx = getAudioContext(); if (!ctx) { showToast('Tarayıcın ses üretimini desteklemiyor'); return; }
-                const master = ctx.createGain(); const vol = (parseInt((document.getElementById('ambientVol') || {}).value) || 40) / 100; master.gain.value = vol * vol; master.connect(ctx.destination);
-                const a = amb = { ctx, master, srcs: [], timers: [] };
-                const loopNoise = (brown, type, freq, q, gain) => { const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, brown); s.loop = true; const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || .7; const g = ctx.createGain(); g.gain.value = gain; s.connect(f); f.connect(g); g.connect(master); s.start(); a.srcs.push(s); return g; };
-                const burst = (type, freq, dur, gain, when) => { const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, false); const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; const g = ctx.createGain(); const t = when || ctx.currentTime; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .05); };
-                if (kind === 'rain') {
-                    loopNoise(false, 'bandpass', 1500, .4, .55); loopNoise(false, 'highpass', 6000, .5, .12); loopNoise(true, 'lowpass', 220, .7, .35);
-                    a.timers.push(setInterval(() => { if (amb === a) burst('bandpass', 2500 + Math.random() * 3000, .05, .25 * Math.random() + .05); }, 170));
-                } else if (kind === 'library') {
-                    loopNoise(true, 'lowpass', 260, .7, .5); loopNoise(false, 'bandpass', 700, .3, .018);
-                    const rustle = () => { if (amb !== a) return; burst('bandpass', 3200, .35 + Math.random() * .3, .06); a.timers.push(setTimeout(rustle, 5000 + Math.random() * 9000)); };
-                    a.timers.push(setTimeout(rustle, 2500));
-                    const tick = () => { if (amb !== a) return; burst('bandpass', 1400, .03, .02); a.timers.push(setTimeout(tick, 1000)); };
-                    a.timers.push(setTimeout(tick, 1000));
-                } else if (kind === 'lofi') {
-                    const bpm = 74, beat = 60 / bpm, bar = beat * 4;
-                    const chords = [[220, 261.63, 329.63, 392], [146.83, 174.61, 220, 261.63], [196, 246.94, 293.66, 349.23], [130.81, 164.81, 196, 246.94]];
-                    const bass = [110, 73.42, 98, 65.41];
-                    loopNoise(false, 'highpass', 4500, .5, .012);
-                    let n = 0;
-                    const crackle = () => { if (amb !== a) return; burst('highpass', 3000, .012, .05 * Math.random() + .01); a.timers.push(setTimeout(crackle, 60 + Math.random() * 500)); }; crackle();
-                    const sched = (t0) => {
-                        if (amb !== a) return; const ch = chords[n % 4], bs = bass[n % 4]; n++;
-                        ch.forEach((fq, i) => { const o = ctx.createOscillator(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = fq * (1 + (Math.random() - .5) * .004); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(.05, t0 + .25); g.gain.linearRampToValueAtTime(.0001, t0 + bar - .05); o.connect(f); f.connect(g); g.connect(master); o.start(t0); o.stop(t0 + bar); });
-                        const bo = ctx.createOscillator(); bo.type = 'sine'; bo.frequency.value = bs; const bg = ctx.createGain(); bg.gain.setValueAtTime(.0001, t0); bg.gain.linearRampToValueAtTime(.16, t0 + .05); bg.gain.exponentialRampToValueAtTime(.0001, t0 + bar - .1); bo.connect(bg); bg.connect(master); bo.start(t0); bo.stop(t0 + bar);
-                        for (let k = 0; k < 4; k++) {
-                            const tk = t0 + k * beat;
-                            if (k % 2 === 0) { const ko = ctx.createOscillator(); ko.frequency.setValueAtTime(130, tk); ko.frequency.exponentialRampToValueAtTime(42, tk + .16); const kg = ctx.createGain(); kg.gain.setValueAtTime(.35, tk); kg.gain.exponentialRampToValueAtTime(.0001, tk + .22); ko.connect(kg); kg.connect(master); ko.start(tk); ko.stop(tk + .25); }
-                            else burst('bandpass', 1800, .14, .14, tk);
-                            burst('highpass', 7500, .04, .05, tk); burst('highpass', 7500, .03, .03, tk + beat / 2 + (Math.random() - .5) * .02);
-                        }
-                        a.timers.push(setTimeout(() => sched(t0 + bar), Math.max(50, (t0 + bar - ctx.currentTime - .4) * 1000)));
-                    };
-                    sched(ctx.currentTime + .1);
-                }
-            }
-            { const sel = document.getElementById('ambientSel'), vol = document.getElementById('ambientVol');
-              try { const sv = localStorage.getItem('ambientVol'); if (vol && sv) vol.value = sv; const sk = localStorage.getItem('ambientSel'); if (sel && sk) sel.value = sk; } catch (e) {}
-              if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('ambientSel', sel.value); } catch (e) {} startAmbient(sel.value); });
-              if (vol) vol.addEventListener('input', () => { try { localStorage.setItem('ambientVol', vol.value); } catch (e) {} if (amb) amb.master.gain.value = Math.pow(vol.value / 100, 2); }); }
-            const ambientOnFocusStart = () => { const s = document.getElementById('ambientSel'); if (s && s.value !== 'off' && !amb) startAmbient(s.value); };
-
             // ---------------- Odaklanma Masası (grup içinde canlı Pomodoro durumu) ----------------
             let deskUnsub = null, deskRoom = '', deskDocs = {}, deskTimer = null;
             const deskShareOn = () => { const c = document.getElementById('deskShare'); return !c || c.checked; };
@@ -6470,7 +6615,35 @@ KURALLAR:
             function ttsClean(t) {
                 return String(t == null ? '' : t).replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g, (m, a, b, c, d) => texToUnicode(a || b || c || d || '')).replace(/[*_`#>]+/g, ' ').replace(/\s+/g, ' ').trim();
             }
-            function ttsVoice() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; return vs.find(v => /^tr/i.test(v.lang)) || null; }
+            function ttsLang() { return (window.I18N && I18N.speechLang) || 'tr-TR'; }
+            function ttsVoices() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; const p = ttsLang().slice(0, 2).toLowerCase(); return vs.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(p)); }
+            function ttsVoice() {
+                const list = ttsVoices(); let pick = null;
+                try { const sv = localStorage.getItem('ttsVoice_' + ttsLang()); if (sv) pick = list.find(v => v.voiceURI === sv) || null; } catch (e) {}
+                if (pick) return pick;
+                const score = v => (/natural|neural|google|premium|enhanced/i.test(v.name) ? 4 : 0) + (v.localService ? 0 : 1) + (v.default ? 1 : 0) + ((v.lang || '').replace('_', '-').toLowerCase() === ttsLang().toLowerCase() ? 2 : 0);
+                list.sort((a, b) => score(b) - score(a)); return list[0] || null;
+            }
+            function ttsRate() { try { return parseFloat(localStorage.getItem('ttsRate')) || 1; } catch (e) { return 1; } }
+            function fillTtsSettings() {
+                const sel = document.getElementById('ttsVoiceSel'), rs = document.getElementById('ttsRateSel'), note = document.getElementById('ttsVoiceNote'); if (!sel) return;
+                const list = ttsVoices(); sel.innerHTML = '';
+                const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Otomatik (önerilen)'; sel.appendChild(o0);
+                list.forEach(v => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name + ' (' + v.lang + ')'; o.setAttribute('data-notrans', ''); sel.appendChild(o); });
+                try { sel.value = localStorage.getItem('ttsVoice_' + ttsLang()) || ''; } catch (e) {}
+                if (rs) rs.value = String(ttsRate()); if (rs && rs.value !== String(ttsRate())) rs.value = '1';
+                if (note) note.textContent = list.length ? '' : 'Bu dilde yüklü ses bulunamadı; cihaz varsayılan sesi kullanılacak.';
+            }
+            (function () {
+                const ss = window.speechSynthesis; if (!ss) return;
+                try { ss.addEventListener('voiceschanged', fillTtsSettings); } catch (e) { ss.onvoiceschanged = fillTtsSettings; }
+                const sel = document.getElementById('ttsVoiceSel'), rs = document.getElementById('ttsRateSel');
+                if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('ttsVoice_' + ttsLang(), sel.value); } catch (e) {} });
+                if (rs) rs.addEventListener('change', () => { try { localStorage.setItem('ttsRate', rs.value); } catch (e) {} });
+                document.addEventListener('applangchange', fillTtsSettings);
+                fillTtsSettings(); setTimeout(fillTtsSettings, 800);
+            })();
+            const ttsLive = [];
             function ttsSpeak(text, done) {
                 const gen = TTS.gen; const parts = ttsClean(text).match(/[^.!?;:\n]+[.!?;:]?\s*/g) || []; const chunks = []; let cur = '';
                 parts.forEach(p => { if ((cur + p).length > 170 && cur) { chunks.push(cur); cur = p; } else cur += p; }); if (cur.trim()) chunks.push(cur);
@@ -6478,7 +6651,7 @@ KURALLAR:
                 const next = () => {
                     if (!TTS.on || gen !== TTS.gen) return;
                     if (k >= chunks.length) { done(); return; }
-                    const u = new SpeechSynthesisUtterance(chunks[k++]); u.lang = 'tr-TR'; const v = ttsVoice(); if (v) u.voice = v; u.rate = 1;
+                    const u = new SpeechSynthesisUtterance(chunks[k++]); const v = ttsVoice(); u.lang = v ? v.lang : ttsLang(); if (v) u.voice = v; u.rate = ttsRate(); u.pitch = 1; u.volume = 1; ttsLive.push(u); if (ttsLive.length > 6) ttsLive.shift();
                     u.onend = () => { if (TTS.paused) { const w = setInterval(() => { if (!TTS.paused || !TTS.on || gen !== TTS.gen) { clearInterval(w); next(); } }, 250); } else next(); };
                     u.onerror = () => { if (gen === TTS.gen) next(); };
                     speechSynthesis.speak(u);
@@ -6490,7 +6663,7 @@ KURALLAR:
                 if (!TTS.on) return;
                 if (TTS.i >= TTS.queue.length) { const done = TTS.onComplete, single = TTS.single; TTS.onComplete = null; stopSpeak(); if (!single) showToast('Sesli oynatma bitti'); if (done) { try { done(); } catch (e) {} } return; }
                 const it = TTS.queue[TTS.i], gen = TTS.gen; ttsBar();
-                const lq = it.lq === undefined ? 'Soru ' + (TTS.i + 1) : it.lq, la = it.la === undefined ? 'Cevap' : it.la;
+                const lq = it.lq === undefined ? (window.I18N ? I18N.t('Soru') : 'Soru') + ' ' + (TTS.i + 1) : it.lq, la = it.la === undefined ? (window.I18N ? I18N.t('Cevap') : 'Cevap') : it.la;
                 ttsSpeak((lq ? lq + '. ' : '') + it.q, () => {
                     if (gen !== TTS.gen) return;
                     if (!it.a) { TTS.i++; ttsWait(700, ttsRun); return; }
@@ -6600,6 +6773,8 @@ KURALLAR:
                 const go = (v) => () => window.switchView(v);
                 const click = (id) => () => { const e = document.getElementById(id); if (e) e.click(); };
                 const list = [
+                    { id: 'v-home', cat: 'Sayfa', ico: '🏠', t: 'Ana Sayfa', kw: 'ana sayfa başlangıç özet', run: go('homeView') },
+                    { id: 'a-ai', cat: 'Eylem', ico: '🤖', t: 'Yapay Zeka Asistanı', kw: 'yapay zeka asistan sohbet sor ai', run: () => window.openAiAssistant && window.openAiAssistant() },
                     { id: 'v-notes', cat: 'Sayfa', ico: '📝', t: 'Notlar & Pomodoro', kw: 'ana sayfa not pomodoro', run: go('notesView') },
                     { id: 'v-studio', cat: 'Sayfa', ico: '❓', t: 'Soru & Test', kw: 'quiz test soru stüdyo', run: go('quizStudioView') },
                     { id: 'v-schedule', cat: 'Sayfa', ico: '📅', t: 'Ders Programı', kw: 'program takvim', run: go('scheduleView') },
@@ -6676,6 +6851,59 @@ KURALLAR:
                 }
             });
 
+
+            // ---------------- Sabit Yapay Zeka Asistanı ----------------
+            (function () {
+                const g = (id) => document.getElementById(id);
+                const fab = g('aiFab'), panel = g('aiPanel'), log = g('aiLog'), inp = g('aiInput'), sendBtn = g('aiSend');
+                if (!fab || !panel) return;
+                const SUG = ['Bugün için çalışma planı öner', 'Yanlışlarımı analiz et', 'Notlarımı özetle', 'Beni 5 soruyla test et'];
+                let hist = []; try { hist = JSON.parse(localStorage.getItem('aiAsstHist') || '[]').slice(-20); } catch (e) {}
+                const saveH = () => { try { localStorage.setItem('aiAsstHist', JSON.stringify(hist.slice(-20))); } catch (e) {} };
+                const add = (cls, text) => { const m = mk('div', 'ai-msg ' + cls, text); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; };
+                const greet = () => add('ai', 'Merhaba! Ben ders asistanınım. Notların, yanlış defterin ve sınav takvimin hakkında soru sorabilirsin.');
+                function chips(box) { if (!box) return; box.textContent = ''; SUG.forEach(s => { const b = mk('button', 'ai-chip', s); b.type = 'button'; b.addEventListener('click', () => { open(); ask(s); }); box.appendChild(b); }); }
+                function open() { panel.classList.add('open'); fab.setAttribute('aria-expanded', 'true'); setTimeout(() => { try { inp.focus(); } catch (e) {} }, 50); }
+                function close() { panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); }
+                window.openAiAssistant = open;
+                fab.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
+                g('aiClose').addEventListener('click', () => { close(); fab.focus(); });
+                g('aiClear').addEventListener('click', () => { hist = []; saveH(); log.textContent = ''; greet(); });
+                panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); fab.focus(); } });
+                if (g('homeAiOpen')) g('homeAiOpen').addEventListener('click', open);
+                chips(g('aiChips')); chips(g('homeAiChips'));
+                if (hist.length) hist.forEach(m => add(m.r === 'u' ? 'me' : 'ai', m.t)); else greet();
+                const viewName = () => { const v = document.querySelector('.view-container.active'); return ({ homeView: 'Ana Sayfa', notesView: 'Notlar & Pomodoro', quizStudioView: 'Soru & Test', scheduleView: 'Ders Programı', progressView: 'Gelişim', curriculumView: 'Müfredat' })[v && v.id] || ''; };
+                function context(q) {
+                    const lines = [];
+                    lines.push('Öğrenci adı: ' + (userProfile && userProfile.name || 'öğrenci') + '. Açık sekme: ' + viewName() + '.');
+                    const ns = notes.filter(n => n && (n.title || n.content));
+                    if (ns.length) lines.push('Notları (' + ns.length + '): ' + ns.slice(0, 30).map(n => n.title || 'Başlıksız').join(' | '));
+                    try { const hits = bm25(noteChunks(ns), q).slice(0, 4); if (hits.length) lines.push('Soruyla ilgili not parçaları:\n' + hits.map((x, i) => '[' + (i + 1) + '] (' + (x.c.note.title || 'Başlıksız') + ') ' + x.c.text.slice(0, 600)).join('\n')); } catch (e) {}
+                    if (wrongBook.length) { const by = {}; wrongBook.forEach(w => { const s = w.subject || w.ders || 'Diğer'; by[s] = (by[s] || 0) + 1; }); lines.push('Yanlış defteri: ' + wrongBook.length + ' soru — ' + Object.keys(by).map(k => k + ' ' + by[k]).join(', ')); }
+                    const up = (exams || []).filter(x => x && x.t && new Date(x.t) >= new Date()).slice(0, 5); if (up.length) lines.push('Yaklaşan sınavlar: ' + up.map(x => (x.name || x.title || 'Sınav') + ' (' + String(x.t).slice(0, 10) + ')').join(', '));
+                    return lines.join('\n');
+                }
+                let busy = false;
+                async function ask(textIn) {
+                    const q = String(textIn == null ? inp.value : textIn).trim(); if (!q || busy) return;
+                    const key = getGeminiKey(); if (!key) { askForApiKey(); return; }
+                    busy = true; sendBtn.disabled = true; inp.value = '';
+                    add('me', q); hist.push({ r: 'u', t: q });
+                    const wait = add('ai', '…');
+                    const contents = hist.slice(-9, -1).map(m => ({ role: m.r === 'u' ? 'user' : 'model', parts: [{ text: m.t }] }));
+                    contents.push({ role: 'user', parts: [{ text: q }] });
+                    const sys = 'Sen "Süper Öğrenci" uygulamasının yerleşik ders asistanısın. Türkçe, sıcak, kısa ve net yanıt ver; gerektiğinde madde işareti kullan. Aşağıdaki öğrenci bağlamını kullan, bağlamda olmayan kişisel veriyi uydurma.\n\n' + context(q);
+                    try {
+                        const data = await callGemini({ systemInstruction: { parts: [{ text: sys }] }, contents }, key, (m) => { wait.textContent = m; });
+                        if (!geminiHasText(data)) { wait.textContent = geminiErrorText(data); hist.pop(); }
+                        else { const ans = data.candidates[0].content.parts.map(p => p.text || '').join('').trim(); wait.textContent = ans; hist.push({ r: 'a', t: ans.slice(0, 1500) }); }
+                    } catch (e) { wait.textContent = 'Bir hata oluştu: ' + (e && e.message ? e.message : e); hist.pop(); }
+                    saveH(); busy = false; sendBtn.disabled = false; log.scrollTop = log.scrollHeight;
+                }
+                sendBtn.addEventListener('click', () => ask());
+                inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ask(); } });
+            })();
             try { renderDashboard(); } catch (e) {}
 
             // ===== MODAL ERİŞİLEBİLİRLİĞİ (v1.1): role=dialog, odak tuzağı, Escape, odak geri dönüşü =====
