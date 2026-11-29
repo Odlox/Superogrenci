@@ -4838,9 +4838,11 @@ KURALLAR:
                 saveSettingsBtn.addEventListener('click', () => {
                     const apiIn = document.getElementById('modalApiKeyInput');
                     if (apiIn) { try { const v = apiIn.value.trim(); if (v) localStorage.setItem('userGeminiApiKey', v); else localStorage.removeItem('userGeminiApiKey'); } catch(e) {} }
-                    const newName = modalNameInput.value.trim();
-                    if (newName) {
-                        userProfile.name = newName;
+                    // Uygulama Ayarları'ndan kaydedilirken profil penceresi kapalıdır: isim zorunlu tutulmaz, mevcut ad korunur
+                    const profileOpen = !!settingsModal && settingsModal.style.display === 'flex';
+                    const newName = profileOpen ? modalNameInput.value.trim() : (modalNameInput.value.trim() || String(userProfile.name || '').trim());
+                    if (newName || !profileOpen) {
+                        if (newName) userProfile.name = newName;
                         userProfile.accentColor = tempSelectedColor;
                         if ((userProfile.photo || '') !== (tempPhoto || '')) photoDirty = true;
                         userProfile.photo = tempPhoto;
